@@ -155,6 +155,21 @@ ide() {
     zellij --layout "$layout" options --default-cwd "$PWD"
 }
 
+# ---------------------------------------------------------------------------
+# Shift+Enter continues the command on a new line
+#
+# kitty sends Shift+Enter as Alt+Enter (see config/kitty/kitty.conf). This
+# ends the line with " \" and keeps editing the same buffer, so the result
+# runs as one command and every line stays editable before it does. zsh's
+# own default for this key inserts a bare newline, which runs as two.
+# ---------------------------------------------------------------------------
+_continue-line() {
+    [[ $LBUFFER == *' ' ]] || LBUFFER+=' '
+    LBUFFER+=$'\\\n'
+}
+zle -N _continue-line
+bindkey '^[^M' _continue-line
+
 # Compilation flags
 # export ARCHFLAGS="-arch $(uname -m)"
 
