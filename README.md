@@ -34,7 +34,8 @@ The bare desktop, and a session with a few of the themed applications open:
 | [waybar](https://github.com/Alexays/Waybar) | Two bars: a full one on the centre monitor and a workspaces-only bar on the side monitors, both bottom-anchored. Adds custom modules for AMD GPU load, VRAM and temperature, a cava audio visualiser, and battery levels for connected wireless peripherals. |
 | [rofi](https://github.com/davatorium/rofi) | Application launcher and power menu. Both themes import one shared palette from `colors.rasi`, so the colours are defined in a single place. |
 | [kitty](https://sw.kovidgoyal.net/kitty/) | Oxocarbon colours, JetBrains Mono Nerd Font at 12pt, beam cursor, 95% background opacity. |
-| [helix](https://helix-editor.com) | Oxocarbon theme, shipped locally in `themes/` rather than relied on from upstream. C# language configuration. |
+| [Neovim](https://neovim.io) | The editor: a stock [LazyVim](https://www.lazyvim.org) with the YAML and JSON extras, a Kubernetes schema for manifests, and the oxocarbon colour scheme. See [Editing](#editing). |
+| [helix](https://helix-editor.com) | The previous editor, kept for now. Oxocarbon theme, shipped locally in `themes/` rather than relied on from upstream. C# language configuration. |
 | [btop](https://github.com/aristocratos/btop) | Oxocarbon theme with gradient ramps for the CPU, memory and temperature meters. |
 | [cava](https://github.com/karlstav/cava) | Eight-stop oxocarbon gradient running cool to hot, plus GLSL shaders for the OpenGL output. |
 | [mako](https://github.com/emersion/mako) | Notification daemon. Border colours follow sway's window colours — blue normally, magenta when urgent, grey for low priority. |
@@ -60,6 +61,7 @@ Oxocarbon, defined once per tool in a dedicated palette file:
 | rofi | `config/rofi/colors.rasi` |
 | btop | `config/btop/themes/oxocarbon.theme` |
 | helix | `config/helix/themes/oxocarbon.toml` |
+| nvim | `config/nvim/lua/plugins/colorscheme.lua` |
 | cava | `config/cava/config` |
 | mako | `config/mako/config` |
 | GTK 3 | `config/gtk-3.0/oxocarbon.css` |
@@ -131,7 +133,7 @@ accident. See [TODO](#todo).
 
 | Path | Links to | Contents |
 |------|----------|----------|
-| `config/` | `~/.config/<name>` | `broot` `btop` `cava` `gtk-3.0` `gtk-4.0` `helix` `kitty` `mako` `rofi` `sway` `waybar` `zellij` |
+| `config/` | `~/.config/<name>` | `broot` `btop` `cava` `gtk-3.0` `gtk-4.0` `helix` `kitty` `mako` `nvim` `rofi` `sway` `waybar` `zellij` |
 | `home/` | `~/<name>` | `.zshrc` `.zprofile` |
 
 zsh reads from `$HOME` rather than `~/.config`, which is why it sits in
@@ -157,7 +159,7 @@ rather than overwritten. Re-run it after adding a directory.
 
 ### Requirements
 
-Beyond the ten applications above:
+Beyond the eleven applications above:
 
 | Need | For |
 |------|-----|
@@ -165,11 +167,13 @@ Beyond the ten applications above:
 | `playerctl`, `pactl` | media keys, waybar's mpris and audio modules |
 | `light` | brightness keys |
 | `upower` | wireless peripheral battery levels |
-| `jq`, `awk` | waybar scripts, and the broot opener's pane lookup |
+| `jq`, `awk` | waybar scripts |
 | `bluetoothctl` | device group in waybar |
 | `rbenv` | zsh startup, via `.zprofile` |
 | `oh-my-zsh` | the shell; `home/.zshrc` is its config file |
-| `broot`, `zellij` | the file explorer; see [Browsing files](#browsing-files) |
+| `nvim`, `zellij` | the editor and its workspaces; see [Editing](#editing) |
+| `git`, `gcc`, `make`, `npm`, `unzip` | LazyVim's plugin, treesitter-parser and language-server installs |
+| `broot` | browsing files from a plain shell |
 | `lazygit` | the second tab of the `ide` zellij layout |
 | JetBrains Mono Nerd Font, Iosevka Nerd Font, Roboto | see [Fonts](#fonts) |
 
@@ -200,51 +204,68 @@ session's own `sway:wlroots:swayfx` with a bare `sway`.
 Anything you add goes after `source $ZSH/oh-my-zsh.sh`, or oh-my-zsh loads
 over the top of it.
 
+## Editing
+
+The editor is Neovim running a stock LazyVim, and the work is split in two:
+nvim owns editing — the file tree, open files, splits — and zellij owns
+everything around it: consoles, a live pod watch, Claude and lazygit, which
+therefore survive quitting the editor.
+
+`config/nvim` is the upstream LazyVim starter plus a few small changes:
+
+- `lua/config/lazy.lua` imports the YAML and JSON extras: yaml-language-server
+  and json-language-server, both fed the SchemaStore catalogue, so
+  `package.json`, `tsconfig.json`, GitHub workflows and the like get
+  completion and checking by filename.
+- `lua/plugins/yaml.lua` applies the Kubernetes schema to every `.yaml` and
+  `.yml` under a `KubernetesProjects` directory, so a misspelt field such as
+  `replica:` is flagged as you type. SchemaStore alone recognises files by
+  name and cannot tell a manifest from any other YAML. A manifest elsewhere
+  opts in with `# yaml-language-server: $schema=kubernetes` on its first line.
+- `lua/plugins/colorscheme.lua` is the oxocarbon palette.
+- `lua/config/options.lua` sets absolute line numbers; `lua/config/autocmds.lua`
+  opens the file tree at start.
+- `lua/config/keymaps.lua` and `lua/plugins/explorer.lua` put the h/j/k/l
+  shortcuts on arrow keys (h/j/k/l are not a row on Dvorak), with the
+  modifier naming the layer, as on the rest of the desktop:
+
+  | Keys | Moves between |
+  |------|---------------|
+  | Super+arrows | sway windows |
+  | Alt+arrows | zellij panes |
+  | Ctrl+arrows | nvim splits: tree, file, side-by-side files |
+  | Shift+←/→ | open files, the tabs along the top |
+  | ←/→ in the tree | collapse / open or expand |
+
+  Ctrl+arrows used to resize splits in LazyVim; drag a border with the mouse
+  instead. Ctrl+Shift+arrows are kitty's, for its own tabs.
+
+Plugins install themselves on first start. `<Space>` opens LazyVim's key
+hints; `<Space>e` toggles the file tree. The tree opens by itself when nvim
+starts on a folder or on nothing (`nvim`, `nvim .`), but not on a single
+file, which is mostly another program using nvim as `$EDITOR` (`kubectl
+edit`, `git commit`).
+
+Three zellij layouts start nvim:
+
+| Layout | Start with | Contents |
+|--------|------------|----------|
+| `ide` | `ide` | nvim full width; a `Version Control` tab with lazygit |
+| `ide-dotnet` | `ide dotnet` | the same, with a shell below nvim for `dotnet` |
+| `k8s` | `zellij --layout k8s` | nvim beside `Console 2` on top, `Console 1` beside `kubectl get pods --watch` below; `Claude` and `Version Control` tabs |
+
+`ide()` in `.zshrc` passes `--default-cwd` so the panes open where the shell
+was, not at `$HOME`; start `k8s` from the manifests' directory. Setting
+`default_layout` in `config.kdl` would make one of them the default for a
+bare `zellij`; it is deliberately not set.
+
 ## Browsing files
 
-`broot` is the file explorer, and inside `zellij` it behaves like the file
-tree in an IDE: an expandable tree next to the editor, where picking a text
-file opens it in its own helix pane and folds that pane into a stack next to
-the tree, rather than leaving panes scattered wherever they first appeared.
-
-`config/broot/verbs.hjson` rebinds Enter, for text files, to
-`config/broot/opener.sh` instead of broot's stock `$EDITOR` verb. broot
-already sorts files by type before the verb ever runs:
-
-- A recognized text file — `opener.sh` runs.
-- Anything else, and everything outside zellij — broot's own default
-  (`xdg-open`), so images and PDFs still go to the applications that handle
-  them.
-
-`opener.sh` then sorts by whether the file is already open:
-
-- Already open in a helix pane — that pane is focused, not reopened.
-- Not open anywhere — a new `hx <path>` pane is created and, if other files
-  are already open, folded into their stack.
-
-The lookup asks zellij which panes are *running* helix, matching on the
-running command rather than a remembered pane id, so an hx you started
-yourself — from a zellij layout, or by hand in a split — is adopted exactly
-like one the opener started.
-
-Quitting broot leaves the shell in the directory you ended up in, via the
-`br()` function in `.zshrc` — but only when you start it with `br`, not bare
-`broot`; the `ide` layout's explorer pane uses plain `broot` because that pane
-isn't an interactive shell, so there's nothing for `br()` to hand a `cd` back
-to.
-
-`config/zellij/layouts/ide.kdl` is the workspace this was built for: a
-`Primary` tab splitting broot at 15% against helix at 85%, and a
-`Version Control` tab running lazygit. Setting `default_layout "ide"` in
-`config.kdl` would make it the default for a bare `zellij`; it is
-deliberately not set.
-
-`ide()` in `.zshrc` starts it, passing `--default-cwd` so the panes open
-where the shell was, not at `$HOME`. A language name as its first argument
-switches to a per-language variant instead: `ide dotnet` starts
-`config/zellij/layouts/ide-dotnet.kdl`, the same layout with a plain
-shell pane added below helix for running `dotnet` commands alongside the
-editor. Bare `ide` still starts `ide.kdl`.
+`broot` is kept for browsing from a plain shell. It is no longer part of any
+layout and has no custom verbs: Enter opens a text file in `$EDITOR` and
+anything else with `xdg-open`. Start it with `br`, not bare `broot`: the
+`br()` function in `.zshrc` is what leaves the shell in the directory you
+quit in.
 
 ## Adding a tool
 

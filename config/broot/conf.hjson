@@ -7,6 +7,12 @@
 ###############################################################
 
 imports: [
-    verbs.hjson
     oxocarbon.hjson
 ]
+
+# With the kitty keyboard protocol on, broot "combines" keys and only fires
+# a modified key such as alt-h when it is released. zellij does not pass key
+# release events through to its panes, so inside zellij every alt- and
+# ctrl- key in broot silently does nothing, while plain Enter still works.
+# Off, broot reads keys the classic way and they arrive as normal.
+enable_kitty_keyboard: false

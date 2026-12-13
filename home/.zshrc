@@ -99,17 +99,16 @@ source $ZSH/oh-my-zsh.sh
 # fi
 
 # ---------------------------------------------------------------------------
-# broot as the file explorer
+# Editor, and broot as a standalone file browser
 #
-# The "edit" verb in config/broot/verbs.hjson sends every text file broot
-# opens through config/broot/opener.sh, which inside zellij gives it its own
-# helix pane and folds it into a stack next to the tree. Non-text files fall
-# through to broot's own default (xdg-open).
+# nvim (LazyVim, config/nvim) is the editor and owns its own file tree; the
+# zellij layouts start it directly. broot is no longer part of the layouts and
+# is kept for browsing from a plain shell, where its stock Enter opens a text
+# file in $EDITOR and anything else with xdg-open.
 #
-# EDITOR is set here rather than in the block above because the opener names
-# `hx` directly; this is what the verb's $EDITOR fallback and everything else
-# fall back to. Re-enabling the SSH conditional above means moving these two
-# lines below it, or the conditional will have no effect.
+# EDITOR is set here rather than in the block above so it reads as one with
+# the editor choice. Re-enabling the SSH conditional above means moving these
+# two lines below it, or the conditional will have no effect.
 #
 # br() is broot's own recommended shell integration, not our own script: `cd`
 # run inside broot has no effect on this shell, so broot writes the command
@@ -117,7 +116,7 @@ source $ZSH/oh-my-zsh.sh
 # function evals it after broot exits. That's what makes quitting broot leave
 # the shell in the last directory, the way quitting nnn used to.
 # ---------------------------------------------------------------------------
-export EDITOR=hx
+export EDITOR=nvim
 export VISUAL=$EDITOR
 
 br() {
@@ -137,12 +136,13 @@ br() {
 # ---------------------------------------------------------------------------
 # The "ide" zellij layouts (config/zellij/layouts/ide.kdl, ide-<language>.kdl)
 #
-# Its broot and helix panes set no cwd of their own, so on a fresh session
-# they fall back to zellij's own default, which is $HOME rather than the
+# Its nvim pane sets no cwd of its own, so on a fresh session
+# it falls back to zellij's own default, which is $HOME rather than the
 # directory this was run from (confirmed by inspecting a running session's
 # `zellij action dump-layout`: an unset session cwd resolves to $HOME, not
 # the invoking shell's $PWD). `options --default-cwd` overrides that for
-# this invocation only, so both panes start where you actually are.
+# this invocation only, so the panes start where you actually are, and nvim's
+# file tree opens on that directory.
 #
 # An optional first argument names a language, selecting the ide-<language>
 # layout (e.g. `ide dotnet` -> ide-dotnet.kdl) instead of the plain one.

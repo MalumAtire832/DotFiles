@@ -1,0 +1,75 @@
+layout {
+    tab name="Manifests" {
+        pane size=1 borderless=true {
+            plugin location="tab-bar"
+        }
+        pane {
+            // nvim holds the file tree, open files and splits itself, so it
+            // gets the wider half of the top row; the rest is a second shell
+            // for describe and logs beside the manifest being edited.
+            pane split_direction="vertical" size="65%" {
+                pane {
+                    name "Editor"
+                    // Started with no file, so nvim opens its file tree
+                    // itself (config/nvim/lua/config/autocmds.lua).
+                    command "nvim"
+                    size "62%"
+                }
+                pane {
+                    name "Console 2"
+                    // Explicit cwd for the same reason as the console in
+                    // ide-dotnet.kdl: a bare pane does not reliably pick up
+                    // --default-cwd on its own.
+                    cwd "."
+                }
+            }
+            pane split_direction="vertical" size="35%" {
+                pane {
+                    name "Console 1"
+                    cwd "."
+                }
+                pane {
+                    name "Pods"
+                    // Follows the current context and namespace, so it
+                    // watches whatever kubectl was last switched to. If the
+                    // cluster is down kubectl exits and zellij offers to
+                    // rerun it with Enter.
+                    command "kubectl"
+                    args "get" "pods" "--watch"
+                }
+            }
+        }
+        pane size=1 borderless=true {
+            plugin location="status-bar"
+        }
+    }
+    tab name="Claude" {
+        pane size=1 borderless=true {
+            plugin location="tab-bar"
+        }
+        pane {
+            name "Claude"
+            // claude lives in ~/.local/bin, which is only on PATH in a
+            // shell that has sourced .zshrc; a pane zellij spawns starts
+            // with a bare PATH (see AGENTS.md on opener.sh). KDL does not
+            // expand $HOME or ~, so a shell resolves it instead.
+            command "sh"
+            args "-c" "exec \"$HOME/.local/bin/claude\""
+        }
+        pane size=1 borderless=true {
+            plugin location="status-bar"
+        }
+    }
+    tab name="Version Control" {
+        pane size=1 borderless=true {
+            plugin location="tab-bar"
+        }
+        pane {
+            name "LazyGit"
+            command "lazygit"
+        }
+        pane size=1 borderless=true {
+            plugin location="status-bar"
+        }
+    }
+}

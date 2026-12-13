@@ -3,32 +3,23 @@ layout {
         pane size=1 borderless=true {
             plugin location="tab-bar"
         }
-        pane split_direction="vertical" {
+        pane {
             pane {
-                name "File Explorer"
-                command "broot"
-                // See config/zellij/layouts/ide.kdl: broot's file watcher
-                // is off by default, so new files need :toggle_watch to
-                // show up without a manual refresh.
-                args "-c" ":toggle_watch"
-                size "15%"
+                name "Editor"
+                // Started with no file, so nvim opens its file tree itself
+                // (config/nvim/lua/config/autocmds.lua).
+                command "nvim"
+                size "80%"
             }
-            pane size="85%" {
-                pane {
-                    name "Main"
-                    command "hx"
-                    size "80%"
-                }
-                pane {
-                    name "Console"
-                    // Explicit "." rather than leaving cwd unset: a bare
-                    // pane with no command resolves its cwd through a
-                    // different code path than broot/hx's command panes,
-                    // and doesn't reliably pick up --default-cwd on its
-                    // own. This forces it through cwd composition instead.
-                    cwd "."
-                    size "20%"
-                }
+            pane {
+                name "Console"
+                // Explicit "." rather than leaving cwd unset: a bare pane
+                // with no command resolves its cwd through a different
+                // code path than a command pane such as nvim's, and doesn't
+                // reliably pick up --default-cwd on its own. This forces it
+                // through cwd composition instead.
+                cwd "."
+                size "20%"
             }
         }
         pane size=1 borderless=true {

@@ -26,11 +26,11 @@ Consequences:
 
 ```
 config/        -> symlinked to ~/.config/<name>   (whole directories)
-  broot btop cava gtk-3.0 gtk-4.0 helix kitty mako rofi sway waybar zellij
+  broot btop cava gtk-3.0 gtk-4.0 helix kitty mako nvim rofi sway waybar zellij
 home/          -> symlinked to ~/<name>
   .zshrc .zprofile
 docs/          palette.svg, referenced by README
-install.sh     creates the 14 symlinks; idempotent
+install.sh     creates the 15 symlinks; idempotent
 ```
 
 Directories are linked whole, not file by file. This is deliberate: an
@@ -118,6 +118,7 @@ single source of truth, because none of these tools can share one:
 | rofi | `config/rofi/colors.rasi` |
 | btop | `config/btop/themes/oxocarbon.theme` |
 | helix | `config/helix/themes/oxocarbon.toml` |
+| nvim | `config/nvim/lua/plugins/colorscheme.lua`, overrides on top of the upstream `oxocarbon.nvim` plugin |
 | cava | `config/cava/config` |
 | mako | `config/mako/config` |
 | zellij | `config/zellij/config.kdl`, in a `themes` block rather than its own file |
@@ -140,66 +141,98 @@ The two GTK files are an exception only in shape, not in rule: `gtk.css` holds
 structural rules and `oxocarbon.css` holds the colours, so a rule in `gtk.css`
 names `@theme_header_bg` and never a hex code.
 
-### The broot opener is coupled to helix
+### nvim owns editing, zellij owns everything else
 
-`config/broot/opener.sh` gives each file broot opens its own helix process,
-rather than a buffer in a shared one, and merges those panes into a single
-zellij stack next to the file tree. Three things have to agree:
+The editor is Neovim with LazyVim, configured in `config/nvim`. The split is
+deliberate: nvim holds the file tree (LazyVim's Snacks explorer), open
+files and editor splits; zellij holds the consoles, the pod watch, the
+Claude tab and lazygit, which therefore survive quitting the editor. An
+earlier design did the opposite — broot as the tree and a script stacking
+one editor pane per file into zellij — and was removed because it rebuilt,
+outside the editor, what vim's own windows already do.
 
 | File | What it states |
 |------|----------------|
-| `config/broot/verbs.hjson` | the `edit` verb, bound to `enter`, `apply_to: text_file`, pointing at `~/.config/broot/opener.sh` |
-| `home/.zshrc` | `EDITOR`, which `opener.sh` hands new helix panes and nothing else needs |
-| `config/broot/opener.sh` | that a file's editor is whichever pane's `pane_command` is exactly `hx <path>` |
+| `config/zellij/layouts/*.kdl` | `command "nvim"` with no file argument, which is what makes nvim open its tree |
+| `config/nvim/lua/config/autocmds.lua` | opens the tree at start for `nvim` and `nvim <dir>`, never for `nvim <file>` (`kubectl edit`, `git commit`); it checks for an open tree first, because `Snacks.explorer()` toggles and Snacks already opens one for `nvim <dir>` |
+| `home/.zshrc` | `EDITOR=nvim` |
+| `config/nvim/lua/config/lazy.lua` | the `lang.yaml` and `lang.json` extras, imported in the spec rather than enabled through `:LazyExtras` |
+| `config/nvim/lua/plugins/yaml.lua` | the Kubernetes schema and the directories it applies to |
 
-Unlike the old `NNN_OPENER` string, broot's `external` field is not shell-
-expanded: a literal `$HOME` in `verbs.hjson` fails with "Unable to launch $",
-not a resolved path. Use `~` instead — broot expands that one itself, the
-same way its own default `special_paths` example does.
+LazyVim's own files are the upstream `LazyVim/starter`, copied without its
+git history, with small additions listed in README.md under "Editing". Keep
+them small: the point of this setup is a stock LazyVim, after a
+hand-assembled one became unmaintainable. `lazy-lock.json` and
+`lazyvim.json` are written by nvim itself and are tracked, so a fresh
+machine installs the same plugin versions.
 
-There's no mime-type check in `opener.sh` any more, unlike the old nnn one.
-`apply_to: text_file` in the verb already restricts it to files broot itself
-classifies as text; anything else never reaches this verb and falls through
-to broot's own default (`xdg-open`), the same end result the mime check used
-to produce by hand.
+The arrow-key maps in `lua/config/keymaps.lua` are one of four layers of a
+desktop-wide scheme — Super+arrows for sway, Alt+arrows for zellij,
+Ctrl+arrows for nvim splits, Shift+←/→ for nvim's open files — chosen because
+h/j/k/l are not a row on Dvorak. A new binding on a modifier+arrow in any of
+those tools collides with another layer; check all four. Ctrl+Shift+arrows
+belong to kitty.
 
-Without `jq`, the pane lookup comes back empty: a file already open gets a
-second pane instead of being focused, and a newly opened one is never folded
-into the others' stack. Wrong, but not destructive, and none of it produces
-an error.
+The Kubernetes schema is the trap here. The `lang.yaml` extra feeds
+yaml-language-server the SchemaStore catalogue, which matches by *filename*,
+and a manifest's filename says nothing: yamlls attaches to `radarr.yml` and
+reports nothing at all, which reads as "the manifest is fine". `yaml.lua`
+therefore maps the `kubernetes` schema onto files under any
+`KubernetesProjects` directory. Do not widen that to every `*.yaml`: it would
+validate docker-compose and CI files against the Kubernetes schema and flag
+every field in them. A manifest elsewhere opts in with a first-line modeline,
+`# yaml-language-server: $schema=kubernetes`.
 
-The lookup matches on the *running command*, deliberately. It used to match a
-pane named `editor`, which worked only for panes the opener had created
-itself and silently split a new pane off the file tree whenever helix had
-been started any other way — from a zellij layout, say, which is the normal
-case. `zellij action list-panes --command --state --geometry --json` is the
-source of truth, and it needs `jq`: the table form of that command cannot be
-parsed safely, because both the title and the command contain spaces.
+To check it, open a manifest with a misspelt field headless and print the
+diagnostics after the server has had time to start:
 
-A newly opened file is spawned as its own `hx <path>` pane and, if other
-files are already open, folded into their stack with `zellij action
-stack-panes` — merging by pane id, regardless of where the new pane first
-landed, rather than by direction or focus, both of which depend on whatever
-pane broot happens to be running in. The tradeoff against the old shared-pane
-design is one language server per open file instead of one for the whole
-project.
+    nvim --headless deploy.yml "+lua vim.defer_fn(function() \
+      print(#vim.diagnostic.get(0)) vim.cmd('qa!') end, 15000)"
 
-`opener.sh` resolves the `zellij` binary itself rather than calling it by
-bare name (`zellij=$(command -v zellij || echo "$HOME/.local/bin/zellij")`).
-zellij is installed to `~/.local/bin`, which is only on `PATH` inside an
-interactive shell that has sourced `.zshrc` — a pane zellij itself spawns
-(this one) starts with a bare default `PATH` regardless of what the
-invoking shell had, so a bare `zellij action ...` inside a spawned pane
-fails with "command not found" even though it's how the pane got started.
-Any future script that calls back into `zellij` from inside a spawned pane
-needs the same treatment.
+`replica: 1` under a `KubernetesProjects` directory gives 1
+("Property replica is not allowed."); the same file elsewhere gives 0.
 
-broot's own shell-integration installer (the `br()` prompt) also runs the
-first time broot is launched directly instead of through `br`, which is
-exactly how the `ide` layout starts it — so it fires once per machine and
-writes an install marker plus a `launcher/` symlink into `~/.config/broot`.
-That's tool state, not configuration, and is `.gitignore`d the same way
-nnn's session/mount/bookmark state used to be.
+The previous, hand-assembled nvim setup was moved aside on 2026-12-12 as
+`~/.config/nvim.bak-20261212`, with the matching `.bak-20261212` copies of
+`~/.local/share/nvim`, `~/.local/state/nvim` and `~/.cache/nvim`. They are
+outside the repository and nothing reads them.
+
+### broot is standalone now
+
+broot is no longer in any layout and has no custom verbs: Enter on a text
+file opens it in `$EDITOR`, anything else with `xdg-open`, as broot ships.
+It remains for browsing from a plain shell, through `br()` in `.zshrc`.
+
+`config/broot/conf.hjson` sets `enable_kitty_keyboard: false`. With the kitty
+protocol on, broot fires a modified key only on its *release*, and zellij
+does not forward release events to its panes: inside zellij every `alt-` and
+`ctrl-` key in broot then silently does nothing while plain `enter` keeps
+working, so it looks like a broken binding rather than a broken keyboard
+mode. broot's debug log (`BROOT_LOG=debug`, written to `broot.log` in the
+working directory) shows `event source is combining: true` when the protocol
+is on.
+
+broot's own shell-integration installer (the `br()` prompt) runs the first
+time broot is launched directly instead of through `br`, and writes an
+install marker plus a `launcher/` symlink into `~/.config/broot`. That's
+tool state, not configuration, and is `.gitignore`d.
+
+### zellij panes start with a bare `PATH`
+
+A pane zellij spawns starts with a bare default `PATH`, not the one the
+invoking shell had, so anything installed to `~/.local/bin` — only on `PATH`
+after `.zshrc` — is "command not found" as a pane's `command`. `claude` and
+`zellij` itself both live there. `k8s.kdl` therefore starts Claude through
+`sh -c 'exec "$HOME/.local/bin/claude"'`, since KDL expands neither `$HOME`
+nor `~`. `kubectl`, `nvim` and `lazygit` are in `/usr/bin` or
+`/usr/local/bin` and need nothing.
+
+Testing a layout against a detached session (`zellij attach
+--create-background <name> options --default-layout <layout>`) works, with
+two catches. It is only 50 columns wide, so judge proportions with
+`list-panes --geometry --json` rather than by eye. And every `write` or
+`write-chars` needs `--pane-id`: with no client attached there is no focused
+pane, and keystrokes without one go nowhere, silently.
 
 ### GTK settings are stated in three places
 
@@ -263,10 +296,10 @@ Run the relevant check before claiming a change works. All are cheap.
 | zsh config | `timeout 20 zsh -i -c 'echo ok'` |
 | waybar config | `.jsonc` allows comments, so use waybar itself, not `jq` |
 | GTK palette | ask GTK what it *paints*, not what it defines — see below |
-| broot opener | `sh -n config/broot/opener.sh`, then open two files from broot and check each gets its own pane, both merged into one stack, and that reselecting one focuses it rather than duplicating it |
+| nvim config | `nvim --headless "+Lazy! sync" +qa` exits 0; for the yaml schema, the headless diagnostics check under "nvim owns editing" above |
 | zellij config | `zellij setup --check` — prints `[CONFIG FILE]: Well defined.` when the KDL parses |
 | zellij layout | no validator; `zellij --layout <name>` in a throwaway session is the test |
-| symlink integrity | `./install.sh` — reports `ok` for all 14 and changes nothing |
+| symlink integrity | `./install.sh` — reports `ok` for all 15 and changes nothing |
 
 GTK has no validator. A malformed stylesheet is not an error; the bad rule is
 dropped and the rest applied, so the only symptom is a colour that did not
@@ -301,6 +334,7 @@ The user's desktop is live. These reload without restarting the session:
 | mako | `makoctl reload` |
 | kitty | new windows pick it up; Ctrl+Shift+F5 reloads an open one |
 | helix | `:config-reload` in the running instance; it reads its config once at startup, so a theme or keybinding change is invisible until then |
+| nvim | `:Lazy reload <plugin>` for one plugin; option and keymap changes need nvim restarted |
 | zellij | config is read at session start; a running session keeps what it had, and a layout only applies to a session started with it |
 | btop, rofi, cava | restart the application |
 | GTK | restart the application; there is no live reload, and a running application keeps the palette it started with |
