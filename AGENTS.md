@@ -80,7 +80,7 @@ oh-my-zsh will load over the top of it.
 These are the traps. Changing one side without the other breaks things
 quietly, with no error.
 
-### Monitor names appear in three files
+### Monitor names appear in four files
 
 `DP-2` (left), `HDMI-A-1` (centre), `DP-1` (right) are hardcoded in:
 
@@ -89,8 +89,9 @@ quietly, with no error.
 | `config/sway/config` | `set $monitor_*` at lines 23-25, and a comment block at 43-45 |
 | `config/sway/ws.sh` | the `case "$out"` prefix mapping, lines 30-32 |
 | `config/waybar/config.jsonc` | `"output"` on the main bar (line 11) and the side bar (line 212) |
+| `config/sway/relink.sh` | the `left`/`right` argument mapping |
 
-Renaming an output means editing all three. `ws.sh` fails soft — an unknown
+Renaming an output means editing all four. `ws.sh` fails soft — an unknown
 output silently falls back to the centre workspace bank — so a missed edit
 shows up as "Super+N goes to the wrong monitor", not as an error.
 
