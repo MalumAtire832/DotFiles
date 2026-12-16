@@ -1,6 +1,6 @@
 /* Power menu — oxocarbon (IBM Carbon dark)
  * Same flat panel as the launcher, narrower, no icon column.
- * Destructive confirmations read in magenta; everything else neutral.
+ * Destructive confirmations read in red; everything else neutral.
  */
 
 configuration {
@@ -119,10 +119,10 @@ element selected {
 }
 
 element urgent {
-  text-color:                     @magenta;
+  text-color:                     @red;
 }
 
 element selected urgent {
   background-color:               @se;
-  text-color:                     @magenta;
+  text-color:                     @red;
 }

@@ -1,8 +1,8 @@
-// Waybar — oxocarbon Carbon-grid layout
+// Waybar — Kill la Kill grid layout
 // Two bars defined in one file: the dense dashboard on the 4K centre
 // monitor, and a workspaces-only strip on each portrait side monitor.
 //
-// Colour rule: values render neutral (#dde1e6) until a threshold trips.
+// Colour rule: values render neutral (#e6e6e6) until a threshold trips.
 // Glyphs are pinned neutral with an inline pango span so that CSS state
 // colours recolour the NUMBER only. Cava is the deliberate exception.
 [
@@ -78,8 +78,8 @@
     },
 
     "mpris": {
-      "format": "<span color='#dde1e6'></span>  {dynamic}",
-      "format-paused": "<span color='#525252'></span>  {dynamic}",
+      "format": "<span color='#e6e6e6'></span>  {dynamic}",
+      "format-paused": "<span color='#a3a3a3'></span>  {dynamic}",
       "dynamic-order": ["title", "artist"],
       "dynamic-len": 40,
       "swap-icon-label": false,
@@ -94,28 +94,28 @@
       "tooltip": false
     },
     "clock": {
-      "format": "<span color='#dde1e6'></span>  {:%H:%M}",
-      "format-alt": "<span color='#dde1e6'></span>  {:%a %d %b %Y  %H:%M}",
+      "format": "<span color='#e6e6e6'></span>  {:%H:%M}",
+      "format-alt": "<span color='#e6e6e6'></span>  {:%a %d %b %Y  %H:%M}",
       "interval": 10,
       "tooltip-format": "<tt>{calendar}</tt>",
       "calendar": {
         "mode": "month",
         "format": {
-          "today": "<span color='#ee5396'><b>{}</b></span>"
+          "today": "<span color='#79baff'><b>{}</b></span>"
         }
       }
     },
 
     "network": {
       "interval": 1,
-      "format-ethernet": "<span color='#dde1e6'>↓</span> {bandwidthDownBytes:>10} <span color='#dde1e6'>↑</span> {bandwidthUpBytes:>10}",
-      "format-wifi": "<span color='#dde1e6'>↓</span> {bandwidthDownBytes:>10} <span color='#dde1e6'>↑</span> {bandwidthUpBytes:>10}",
-      "format-disconnected": "<span color='#dde1e6'></span>  offline",
+      "format-ethernet": "<span color='#e6e6e6'>↓</span> {bandwidthDownBytes:>10} <span color='#e6e6e6'>↑</span> {bandwidthUpBytes:>10}",
+      "format-wifi": "<span color='#e6e6e6'>↓</span> {bandwidthDownBytes:>10} <span color='#e6e6e6'>↑</span> {bandwidthUpBytes:>10}",
+      "format-disconnected": "<span color='#e6e6e6'></span>  offline",
       "tooltip-format": "{ifname}  {ipaddr}/{cidr}\nvia {gwaddr}"
     },
     "cpu": {
       "interval": 2,
-      "format": "<span color='#dde1e6'></span>  {usage}%",
+      "format": "<span color='#e6e6e6'></span>  {usage}%",
       "states": { "warning": 85, "critical": 95 },
       "tooltip": true
     },
@@ -124,12 +124,12 @@
       "input-filename": "temp1_input",
       "interval": 2,
       "critical-threshold": 85,
-      "format": "<span color='#dde1e6'></span>  {temperatureC}°C",
+      "format": "<span color='#e6e6e6'></span>  {temperatureC}°C",
       "tooltip-format": "CPU package {temperatureC}°C"
     },
     "memory": {
       "interval": 5,
-      "format": "<span color='#dde1e6'></span>  {used:0.1f}G",
+      "format": "<span color='#e6e6e6'></span>  {used:0.1f}G",
       "states": { "warning": 85, "critical": 95 },
       "tooltip-format": "{used:0.1f}G used of {total:0.1f}G  ({percentage}%)\nswap {swapUsed:0.1f}G of {swapTotal:0.1f}G"
     },
@@ -138,24 +138,24 @@
       "exec": "~/.config/waybar/scripts/gpu.sh busy",
       "return-type": "json",
       "interval": 2,
-      "format": "<span color='#dde1e6'></span>  {}"
+      "format": "<span color='#e6e6e6'></span>  {}"
     },
     "custom/vram": {
       "exec": "~/.config/waybar/scripts/gpu.sh vram",
       "return-type": "json",
       "interval": 5,
-      "format": "<span color='#dde1e6'></span>  {}"
+      "format": "<span color='#e6e6e6'></span>  {}"
     },
     "custom/gputemp": {
       "exec": "~/.config/waybar/scripts/gpu.sh temp",
       "return-type": "json",
       "interval": 2,
-      "format": "<span color='#dde1e6'></span>  {}"
+      "format": "<span color='#e6e6e6'></span>  {}"
     },
 
     "pulseaudio": {
-      "format": "<span color='#dde1e6'>{icon}</span>  {volume}%",
-      "format-muted": "<span color='#dde1e6'></span>  muted",
+      "format": "<span color='#e6e6e6'>{icon}</span>  {volume}%",
+      "format-muted": "<span color='#e6e6e6'></span>  muted",
       "format-icons": { "default": ["", "", ""] },
       "scroll-step": 2,
       "on-click": "pactl set-sink-mute @DEFAULT_SINK@ toggle",
@@ -164,17 +164,17 @@
     },
     "pulseaudio#source": {
       "format": "{format_source}",
-      "format-source": "<span color='#dde1e6'></span>  {volume}%",
-      "format-source-muted": "<span color='#dde1e6'></span>  off",
+      "format-source": "<span color='#e6e6e6'></span>  {volume}%",
+      "format-source-muted": "<span color='#e6e6e6'></span>  off",
       "on-click": "pactl set-source-mute @DEFAULT_SOURCE@ toggle",
       "tooltip-format": "{source_desc}"
     },
     "bluetooth": {
       "swap-icon-label": false,
-      "format": "<span color='#dde1e6'></span>  {status}",
-      "format-connected": "<span color='#dde1e6'></span>  {num_connections}",
-      "format-disabled": "<span color='#dde1e6'></span>  off",
-      "format-off": "<span color='#dde1e6'></span>  off",
+      "format": "<span color='#e6e6e6'></span>  {status}",
+      "format-connected": "<span color='#e6e6e6'></span>  {num_connections}",
+      "format-disabled": "<span color='#e6e6e6'></span>  off",
+      "format-off": "<span color='#e6e6e6'></span>  off",
       "tooltip-format-connected": "{device_enumerate}"
     },
     "custom/dev0": {

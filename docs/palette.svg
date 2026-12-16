@@ -1,57 +1,67 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1072" height="234" viewBox="0 0 1072 234" role="img" aria-label="Oxocarbon palette">
-<rect width="1072" height="234" fill="#161616"/>
-<style>.n{font:600 11px ui-monospace,SFMono-Regular,Menlo,monospace;fill:#dde1e6}.h{font:400 10px ui-monospace,SFMono-Regular,Menlo,monospace;fill:#525252}.t{font:600 10px ui-monospace,SFMono-Regular,Menlo,monospace;fill:#525252;letter-spacing:1.2px}</style>
-<text class="t" x="20" y="29">GROUND</text>
-<rect x="20" y="38" width="96" height="46" rx="3" fill="#161616" stroke="#525252" stroke-width="1"/>
-<text class="n" x="20" y="99">base</text>
-<text class="h" x="20" y="112">#161616</text>
-<rect x="124" y="38" width="96" height="46" rx="3" fill="#0f0f0f" stroke="#525252" stroke-width="1"/>
-<text class="n" x="124" y="99">mantle</text>
-<text class="h" x="124" y="112">#0f0f0f</text>
-<rect x="228" y="38" width="96" height="46" rx="3" fill="#262626" stroke="#525252" stroke-width="1"/>
-<text class="n" x="228" y="99">surface</text>
-<text class="h" x="228" y="112">#262626</text>
-<rect x="332" y="38" width="96" height="46" rx="3" fill="#393939" stroke="#525252" stroke-width="1"/>
-<text class="n" x="332" y="99">overlay</text>
-<text class="h" x="332" y="112">#393939</text>
-<rect x="436" y="38" width="96" height="46" rx="3" fill="#525252" stroke="#525252" stroke-width="1"/>
-<text class="n" x="436" y="99">muted</text>
-<text class="h" x="436" y="112">#525252</text>
-<rect x="540" y="38" width="96" height="46" rx="3" fill="#dde1e6" stroke="#525252" stroke-width="1"/>
-<text class="n" x="540" y="99">text</text>
-<text class="h" x="540" y="112">#dde1e6</text>
-<rect x="644" y="38" width="96" height="46" rx="3" fill="#f2f4f8" stroke="#525252" stroke-width="1"/>
-<text class="n" x="644" y="99">bright</text>
-<text class="h" x="644" y="112">#f2f4f8</text>
-<text class="t" x="20" y="126">ACCENT</text>
-<rect x="20" y="135" width="96" height="46" rx="3" fill="#33b1ff" stroke="#525252" stroke-width="1"/>
-<text class="n" x="20" y="196">blue</text>
-<text class="h" x="20" y="209">#33b1ff</text>
-<rect x="124" y="135" width="96" height="46" rx="3" fill="#82cfff" stroke="#525252" stroke-width="1"/>
-<text class="n" x="124" y="196">lightblue</text>
-<text class="h" x="124" y="209">#82cfff</text>
-<rect x="228" y="135" width="96" height="46" rx="3" fill="#3ddbd9" stroke="#525252" stroke-width="1"/>
-<text class="n" x="228" y="196">cyan</text>
-<text class="h" x="228" y="209">#3ddbd9</text>
-<rect x="332" y="135" width="96" height="46" rx="3" fill="#08bdba" stroke="#525252" stroke-width="1"/>
-<text class="n" x="332" y="196">teal</text>
-<text class="h" x="332" y="209">#08bdba</text>
-<rect x="436" y="135" width="96" height="46" rx="3" fill="#42be65" stroke="#525252" stroke-width="1"/>
-<text class="n" x="436" y="196">green</text>
-<text class="h" x="436" y="209">#42be65</text>
-<rect x="540" y="135" width="96" height="46" rx="3" fill="#d2a106" stroke="#525252" stroke-width="1"/>
-<text class="n" x="540" y="196">yellow</text>
-<text class="h" x="540" y="209">#d2a106</text>
-<rect x="644" y="135" width="96" height="46" rx="3" fill="#f1c21b" stroke="#525252" stroke-width="1"/>
-<text class="n" x="644" y="196">brightyellow</text>
-<text class="h" x="644" y="209">#f1c21b</text>
-<rect x="748" y="135" width="96" height="46" rx="3" fill="#ee5396" stroke="#525252" stroke-width="1"/>
-<text class="n" x="748" y="196">magenta</text>
-<text class="h" x="748" y="209">#ee5396</text>
-<rect x="852" y="135" width="96" height="46" rx="3" fill="#ff7eb6" stroke="#525252" stroke-width="1"/>
-<text class="n" x="852" y="196">pink</text>
-<text class="h" x="852" y="209">#ff7eb6</text>
-<rect x="956" y="135" width="96" height="46" rx="3" fill="#be95ff" stroke="#525252" stroke-width="1"/>
-<text class="n" x="956" y="196">purple</text>
-<text class="h" x="956" y="209">#be95ff</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="438" viewBox="0 0 1040 438" font-family="DejaVu Sans,sans-serif" fill="#e6e6e6" role="img" aria-label="Kill la Kill character palette and terminal preview">
+<rect x="0" y="0" width="1040" height="438" fill="#212121"/>
+<text x="24" y="33" font-size="14" fill="#e6e6e6">RYŪKO  /  SENKETSU</text>
+<rect x="24" y="47" width="116" height="48" fill="#ff7066"/>
+<text x="24" y="116" font-size="14" fill="#e6e6e6">#FF7066</text>
+<rect x="145" y="47" width="116" height="48" fill="#ff9052"/>
+<text x="145" y="116" font-size="14" fill="#e6e6e6">#FF9052</text>
+<rect x="266" y="47" width="116" height="48" fill="#edb944"/>
+<text x="266" y="116" font-size="14" fill="#e6e6e6">#EDB944</text>
+<rect x="387" y="47" width="116" height="48" fill="#f6d552"/>
+<text x="387" y="116" font-size="14" fill="#e6e6e6">#F6D552</text>
+<text x="528" y="33" font-size="14" fill="#e6e6e6">SATSUKI  /  JUNKETSU</text>
+<rect x="528" y="47" width="116" height="48" fill="#79baff"/>
+<text x="528" y="116" font-size="14" fill="#e6e6e6">#79BAFF</text>
+<rect x="649" y="47" width="116" height="48" fill="#b1d9ff"/>
+<text x="649" y="116" font-size="14" fill="#e6e6e6">#B1D9FF</text>
+<rect x="770" y="47" width="116" height="48" fill="#a3a3a3"/>
+<text x="770" y="116" font-size="14" fill="#e6e6e6">#A3A3A3</text>
+<rect x="891" y="47" width="116" height="48" fill="#fafafa"/>
+<text x="891" y="116" font-size="14" fill="#e6e6e6">#FAFAFA</text>
+<text x="24" y="156" font-size="14" fill="#e6e6e6">MAKO     ·     NONON     ·     INUMUTA     ·     RAGYŌ</text>
+<rect x="24" y="170" width="116" height="48" fill="#9bd978"/>
+<text x="24" y="239" font-size="14" fill="#e6e6e6">#9BD978</text>
+<rect x="145" y="170" width="116" height="48" fill="#ff8bcc"/>
+<text x="145" y="239" font-size="14" fill="#e6e6e6">#FF8BCC</text>
+<rect x="266" y="170" width="116" height="48" fill="#60e3df"/>
+<text x="266" y="239" font-size="14" fill="#e6e6e6">#60E3DF</text>
+<rect x="387" y="170" width="116" height="48" fill="#c09cff"/>
+<text x="387" y="239" font-size="14" fill="#e6e6e6">#C09CFF</text>
+<text x="528" y="156" font-size="14" fill="#e6e6e6">GROUND  /  LAYERS</text>
+<rect x="528" y="170" width="116" height="48" fill="#171717"/>
+<text x="528" y="239" font-size="14" fill="#e6e6e6">#171717</text>
+<rect x="649" y="170" width="116" height="48" fill="#212121"/>
+<text x="649" y="239" font-size="14" fill="#e6e6e6">#212121</text>
+<rect x="770" y="170" width="116" height="48" fill="#2b2b2b"/>
+<text x="770" y="239" font-size="14" fill="#e6e6e6">#2B2B2B</text>
+<rect x="891" y="170" width="116" height="48" fill="#404040"/>
+<text x="891" y="239" font-size="14" fill="#e6e6e6">#404040</text>
+<rect x="24" y="266" width="988" height="150" fill="#171717"/>
+<rect x="24" y="266" width="988" height="32" fill="#2b2b2b"/>
+<rect x="24" y="266" width="46" height="32" fill="#ff9052"/>
+<text x="42" y="288" font-size="15" fill="#212121">1</text>
+<text x="86" y="288" font-size="15" fill="#a3a3a3">2     3     4</text>
+<text x="192" y="288" font-size="15" fill="#fafafa">~/honnouji</text>
+<text x="866" y="288" font-size="15" fill="#79baff">main</text>
+<text x="945" y="288" font-size="15" fill="#e6e6e6">19:45</text>
+<text x="44" y="336" font-family="DejaVu Sans Mono,monospace" font-size="18"><tspan fill="#79baff">local </tspan><tspan fill="#e6e6e6">uniform </tspan><tspan fill="#ff8bcc">= </tspan><tspan fill="#9bd978">“Senketsu”</tspan></text>
+<text x="44" y="367" font-family="DejaVu Sans Mono,monospace" font-size="18"><tspan fill="#ff7066">−  </tspan><tspan fill="#e6e6e6">sync_rate </tspan><tspan fill="#f6d552">=  80</tspan></text>
+<text x="44" y="397" font-family="DejaVu Sans Mono,monospace" font-size="18"><tspan fill="#9bd978">+  </tspan><tspan fill="#e6e6e6">sync_rate </tspan><tspan fill="#60e3df">=  100</tspan></text>
+<rect x="678" y="372" width="13" height="24" fill="#9bd978"/>
+<rect x="696" y="364" width="13" height="32" fill="#60e3df"/>
+<rect x="714" y="356" width="13" height="40" fill="#79baff"/>
+<rect x="732" y="364" width="13" height="32" fill="#60e3df"/>
+<rect x="750" y="372" width="13" height="24" fill="#9bd978"/>
+<rect x="768" y="348" width="13" height="48" fill="#f6d552"/>
+<rect x="786" y="340" width="13" height="56" fill="#ff9052"/>
+<rect x="804" y="332" width="13" height="64" fill="#ff7066"/>
+<rect x="822" y="324" width="13" height="72" fill="#ff8bcc"/>
+<rect x="840" y="316" width="13" height="80" fill="#c09cff"/>
+<rect x="858" y="324" width="13" height="72" fill="#ff8bcc"/>
+<rect x="876" y="332" width="13" height="64" fill="#ff7066"/>
+<rect x="894" y="340" width="13" height="56" fill="#ff9052"/>
+<rect x="912" y="348" width="13" height="48" fill="#f6d552"/>
+<rect x="930" y="372" width="13" height="24" fill="#9bd978"/>
+<rect x="948" y="364" width="13" height="32" fill="#60e3df"/>
+<rect x="966" y="356" width="13" height="40" fill="#79baff"/>
 </svg>

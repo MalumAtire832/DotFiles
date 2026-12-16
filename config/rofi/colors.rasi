@@ -1,4 +1,4 @@
-/* Oxocarbon — IBM Carbon dark
+/* Kill la Kill
  * https://github.com/nyoom-engineering/oxocarbon
  *
  * Canonical palette for rofi. Edit here; the themes import it and the
@@ -9,30 +9,31 @@
   al:         #00000000;
 
   /* ground */
-  base:       #161616;
-  mantle:     #0f0f0f;
-  surface:    #262626;
-  overlay:    #393939;
-  muted:      #525252;
-  text:       #dde1e6;
-  bright:     #f2f4f8;
+  base:       #212121;
+  mantle:     #171717;
+  surface:    #2b2b2b;
+  overlay:    #404040;
+  muted:      #a3a3a3;
+  text:       #e6e6e6;
+  bright:     #fafafa;
 
   /* hue */
-  blue:       #33b1ff;
-  lightblue:  #82cfff;
-  cyan:       #3ddbd9;
-  teal:       #08bdba;
-  green:      #42be65;
-  yellow:     #f1c21b;
-  magenta:    #ee5396;
-  pink:       #ff7eb6;
-  purple:     #be95ff;
+  orange:     #ff9052;
+  blue:       #79baff;
+  lightblue:  #b1d9ff;
+  cyan:       #60e3df;
+  teal:       #40c6bc;
+  green:      #9bd978;
+  yellow:     #f6d552;
+  red:    #ff7066;
+  pink:       #ff8bcc;
+  purple:     #c09cff;
 
   /* roles used by the themes */
   bg:         @base;      /* window ground            */
   se:         @surface;   /* selected row             */
   fg:         @text;      /* body text                */
-  ac:         @blue;      /* accent: focus, prompt    */
+  ac:         @orange;      /* accent: focus, prompt    */
   br:         @overlay;   /* rules and window border  */
   pr:         @blue;      /* prompt glyph             */
   en:         @bright;    /* typed query              */

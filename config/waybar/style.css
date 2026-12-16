@@ -1,18 +1,19 @@
-/* Waybar — oxocarbon (IBM Carbon dark)
+/* Waybar — Kill la Kill
  * Form: a continuous ruled row of cells, like a Carbon data table.
- * Colour: neutral everywhere; hue appears only when a threshold trips.
+ * Colour: colour marks focus and status thresholds.
  */
 
-@define-color base      #161616;
-@define-color surface   #262626;
-@define-color overlay   #393939;
-@define-color muted     #525252;
-@define-color text      #dde1e6;
-@define-color bright    #f2f4f8;
+@define-color base      #212121;
+@define-color surface   #2b2b2b;
+@define-color overlay   #404040;
+@define-color muted     #a3a3a3;
+@define-color text      #e6e6e6;
+@define-color bright    #fafafa;
 
-@define-color warning   #f1c21b;
-@define-color critical  #ee5396;
-@define-color good      #42be65;
+@define-color focus     #ff9052;
+@define-color warning   #f6d552;
+@define-color critical  #ff7066;
+@define-color good      #9bd978;
 
 * {
   font-family: "Iosevka Nerd Font", "Symbols Nerd Font", sans-serif;
@@ -93,8 +94,8 @@ window#waybar.empty #window {
   color: @text;
 }
 #workspaces button.focused {
-  background-color: @overlay;
-  color: @bright;
+  background-color: @focus;
+  color: @base;
 }
 #workspaces button.urgent {
   background-color: @surface;

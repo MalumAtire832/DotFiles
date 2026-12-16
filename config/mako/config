@@ -1,22 +1,22 @@
-# Oxocarbon — IBM Carbon dark
+# Kill la Kill
 # https://github.com/nyoom-engineering/oxocarbon
 #
-# Borders follow sway's window colours: blue for a normal notification,
-# magenta for an urgent one, matching client.focused and client.urgent.
+# Borders follow sway's window colours: orange for a normal notification,
+# red for an urgent one, matching client.focused and client.urgent.
 
-background-color=#161616
-text-color=#dde1e6
-border-color=#33b1ff
-progress-color=over #262626
+background-color=#212121
+text-color=#e6e6e6
+border-color=#ff9052
+progress-color=over #2b2b2b
 
 font=Iosevka Nerd Font 12
 
 [urgency=low]
-border-color=#525252
-text-color=#dde1e6
+border-color=#a3a3a3
+text-color=#e6e6e6
 
 [urgency=high]
-border-color=#ee5396
+border-color=#ff7066
 
 # Brave fires this every time picture-in-picture activates (see the
 # for_window rule in sway's config that tiles it), purely informational

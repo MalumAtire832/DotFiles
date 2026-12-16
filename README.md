@@ -10,11 +10,10 @@
 >
 > It work on my machine
 
-Personal configuration for a Wayland desktop, themed to
-[oxocarbon](https://github.com/nyoom-engineering/oxocarbon) — IBM Carbon's
-dark palette on a neutral grey ground.
+Personal configuration for a Wayland desktop, themed around *Kill la Kill*. The palette
+uses [Oxocarbon](https://github.com/nyoom-engineering/oxocarbon) as its starting point.
 
-![Oxocarbon palette](docs/palette.svg)
+![Kill la Kill palette](docs/palette.svg)
 
 The real files live in this repository. `~/.config` and `$HOME` hold symlinks
 pointing back into it, created by `install.sh`.
@@ -33,12 +32,12 @@ The bare desktop, and a session with a few of the themed applications open:
 | [sway](https://swaywm.org) | Three-monitor layout with per-monitor workspace banks, Dvorak input, 3px borders and 5px gaps with smart borders and gaps, media and brightness keys, region screenshots via grim and slurp, and a resize mode with an on-screen hint. Palette is pulled in with `include oxocarbon.txt`. |
 | [waybar](https://github.com/Alexays/Waybar) | Two bars: a full one on the centre monitor and a workspaces-only bar on the side monitors, both bottom-anchored. Adds custom modules for AMD GPU load, VRAM and temperature, a cava audio visualiser, and battery levels for connected wireless peripherals. |
 | [rofi](https://github.com/davatorium/rofi) | Application launcher and power menu. Both themes import one shared palette from `colors.rasi`, so the colours are defined in a single place. |
-| [kitty](https://sw.kovidgoyal.net/kitty/) | Oxocarbon colours, JetBrains Mono Nerd Font at 12pt, beam cursor, 95% background opacity. |
-| [Neovim](https://neovim.io) | The editor: a stock [LazyVim](https://www.lazyvim.org) with the YAML and JSON extras, a Kubernetes schema for manifests, and the oxocarbon colour scheme. See [Editing](#editing). |
+| [kitty](https://sw.kovidgoyal.net/kitty/) | Kill la Kill colours, JetBrains Mono Nerd Font at 12pt, beam cursor, 95% background opacity. |
+| [Neovim](https://neovim.io) | The editor: a stock [LazyVim](https://www.lazyvim.org) with the YAML and JSON extras, a Kubernetes schema for manifests, and Junketsu highlighting over oxocarbon.nvim. See [Editing](#editing). |
 | [helix](https://helix-editor.com) | The previous editor, kept for now. Oxocarbon theme, shipped locally in `themes/` rather than relied on from upstream. C# language configuration. |
 | [btop](https://github.com/aristocratos/btop) | Oxocarbon theme with gradient ramps for the CPU, memory and temperature meters. |
-| [cava](https://github.com/karlstav/cava) | Eight-stop oxocarbon gradient running cool to hot, plus GLSL shaders for the OpenGL output. |
-| [mako](https://github.com/emersion/mako) | Notification daemon. Border colours follow sway's window colours — blue normally, magenta when urgent, grey for low priority. |
+| [cava](https://github.com/karlstav/cava) | Eight-stop gradient from blue through gold to violet, plus GLSL shaders for the OpenGL output. |
+| [mako](https://github.com/emersion/mako) | Notification daemon. Border colours follow sway's window colours — orange normally, red when urgent, grey for low priority. |
 | GTK | No theme is installed. Stock Adwaita is repainted in place from `~/.config/gtk-3.0` and `~/.config/gtk-4.0`, which is the only route that reaches libadwaita applications — those ignore `~/.themes` entirely. Icons are Papirus-Dark. See [GTK](#gtk). |
 | zsh | oh-my-zsh with the `bira` prompt and the docker, dotnet, git, kubectl and opentofu plugins. rbenv is initialised from `.zprofile`. See [The shell](#the-shell). |
 
@@ -52,7 +51,7 @@ display.
 
 ## Colour scheme
 
-Oxocarbon, defined once per tool in a dedicated palette file:
+The Kill la Kill palette is defined once per tool in a dedicated palette file:
 
 | Tool | Palette lives in |
 |------|------------------|
@@ -69,21 +68,23 @@ Oxocarbon, defined once per tool in a dedicated palette file:
 
 | Role | Hex | | Accent | Hex |
 |------|-----|-|--------|-----|
-| base | `#161616` | | blue | `#33b1ff` |
-| mantle | `#0f0f0f` | | lightblue | `#82cfff` |
-| surface | `#262626` | | cyan | `#3ddbd9` |
-| overlay | `#393939` | | teal | `#08bdba` |
-| muted | `#525252` | | green | `#42be65` |
-| text | `#dde1e6` | | yellow | `#d2a106` |
-| bright | `#f2f4f8` | | brightyellow | `#f1c21b` |
-| | | | magenta | `#ee5396` |
-| | | | pink | `#ff7eb6` |
-| | | | purple | `#be95ff` |
+| base | `#212121` | | blue | `#79baff` |
+| mantle | `#171717` | | lightblue | `#b1d9ff` |
+| surface | `#2b2b2b` | | cyan | `#60e3df` |
+| overlay | `#404040` | | teal | `#40c6bc` |
+| muted | `#a3a3a3` | | green | `#9bd978` |
+| text | `#e6e6e6` | | yellow | `#edb944` |
+| bright | `#fafafa` | | brightyellow | `#f6d552` |
+| orange | `#ff9052` | | red | `#ff7066` |
+| | | | pink | `#ff8bcc` |
+| | | | purple | `#c09cff` |
 
-One deliberate departure from upstream: oxocarbon has no yellow and parks
-Carbon's light blue in terminal slot 3. Here slot 3 carries Carbon yellow-40
-and yellow-30 instead, so warnings, `ls` output and diffs read as yellow. The
-light blue stays reachable as `lightblue`.
+Ryūko and Senketsu supply the charcoal ground, orange focus, red errors
+and gold warnings. Satsuki and Junketsu bring neutral greys, white text and
+blue links. Mako’s green marks additions, Nonon’s pink highlights functions
+in Helix, and Inumuta’s cyan and Ragyō’s violet round out the syntax colours.
+The eight Cava bands cycle through the cast in both the terminal and Waybar.
+The existing Oxocarbon filenames keep theme imports working.
 
 GitHub renders colour swatches for backticked hex codes in issues, pull
 requests and discussions, but not in README files — hence the SVG above.
@@ -222,7 +223,12 @@ therefore survive quitting the editor.
   `replica:` is flagged as you type. SchemaStore alone recognises files by
   name and cannot tell a manifest from any other YAML. A manifest elsewhere
   opts in with `# yaml-language-server: $schema=kubernetes` on its first line.
-- `lua/plugins/colorscheme.lua` is the oxocarbon palette.
+- `lua/plugins/colorscheme.lua` applies Junketsu over oxocarbon.nvim. Keys and
+  fields are blue, strings green, keywords violet and functions cyan.
+  Errors stay red and warnings gold. Use `:KlkTheme` to see the active preset.
+  Switch with `:KlkTheme Junketsu`, `:KlkTheme Senketsu` or `:KlkTheme Honnoji`.
+  Tab completes the names. Set `default_theme` in that file to change the
+  startup preset.
 - `lua/config/options.lua` sets absolute line numbers; `lua/config/autocmds.lua`
   opens the file tree at start.
 - `lua/config/keymaps.lua` and `lua/plugins/explorer.lua` put the h/j/k/l
@@ -275,15 +281,15 @@ by default.
 
 ## Wallpapers
 
+![Kill la Kill desktop at 70% eye height](docs/klk.png)
+
 `config/sway/wallpapers/` holds the backgrounds, named
 `wallpaper_<output>_<n>` so a rotation script has something predictable to
-walk. Only the centre output uses an image; the side monitors are painted
-with `$surface`.
-
-Images are downscaled to the output they are shown on before being committed.
-The current one went from 22016x12288 and 13 MB to 3870x2160 and 385 KB with
-no visible difference on a 3840x2160 display, which also spares sway decoding
-a 270-megapixel progressive JPEG at every startup.
+walk. Set 2 places the title on the centre display and Senketsu’s eyes on the
+portrait displays. The original artwork ended mid-eye at both edges. The reconstructed
+tips fit inside a 1800-pixel-high design on each 2560-pixel screen with matching
+charcoal above and below. Open [the preview](docs/klk.html) locally to try
+other sizes without changing Sway.
 
 ## TODO
 

@@ -1,6 +1,6 @@
 #!/bin/bash
 # Audio visualiser for waybar: cava bars coloured by amplitude,
-# emitted as pango markup. Oxocarbon cool-to-hot ramp.
+# emitted as pango markup. KLK cast ramp.
 #
 # NOTE: the digit -> markup mapping MUST be done in a single pass.
 # Chained `sed s///g` rules re-read their own output, and the hex in an
@@ -32,14 +32,14 @@ trap 'kill $CAVA_PID 2>/dev/null; unlink "$PIPE" 2>/dev/null' EXIT
 
 awk '
 BEGIN {
-  g[0]="▁"; c[0]="#08bdba"
-  g[1]="▂"; c[1]="#3ddbd9"
-  g[2]="▃"; c[2]="#33b1ff"
-  g[3]="▄"; c[3]="#82cfff"
-  g[4]="▅"; c[4]="#be95ff"
-  g[5]="▆"; c[5]="#ff7eb6"
-  g[6]="▇"; c[6]="#ee5396"
-  g[7]="█"; c[7]="#f1c21b"
+  g[0]="▁"; c[0]="#79baff"
+  g[1]="▂"; c[1]="#60e3df"
+  g[2]="▃"; c[2]="#9bd978"
+  g[3]="▄"; c[3]="#f6d552"
+  g[4]="▅"; c[4]="#ff9052"
+  g[5]="▆"; c[5]="#ff7066"
+  g[6]="▇"; c[6]="#ff8bcc"
+  g[7]="█"; c[7]="#c09cff"
 }
 {
   gsub(/;/, "")

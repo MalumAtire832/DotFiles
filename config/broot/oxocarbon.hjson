@@ -1,5 +1,5 @@
 ###############################################################
-# Oxocarbon (IBM Carbon dark) for broot
+# Kill la Kill for broot
 # Palette: https://github.com/nyoom-engineering/oxocarbon
 # Canonical hex values are listed in README.md; broot's skin format
 # only accepts rgb()/gray()/ansi() functions or named colors, so the
@@ -9,86 +9,86 @@
 # inactive half is omitted where it doesn't matter.
 ###############################################################
 skin: {
-    default: rgb(221,225,230) rgb(22,22,22) / rgb(82,82,82) rgb(15,15,15)
-    tree: rgb(57,57,57) None
-    parent: rgb(82,82,82) None
-    file: rgb(221,225,230) None / rgb(82,82,82) None
-    directory: rgb(51,177,255) None bold / rgb(51,177,255) None
-    exe: rgb(66,190,101) None
-    link: rgb(61,219,217) None
-    pruning: rgb(82,82,82) None Italic
-    perm__: rgb(82,82,82) None
-    perm_r: rgb(210,161,6) None
-    perm_w: rgb(238,83,150) None
-    perm_x: rgb(66,190,101) None
-    owner: rgb(190,149,255) None
-    group: rgb(255,126,182) None
-    count: rgb(190,149,255) rgb(38,38,38)
-    dates: rgb(130,207,255) None
-    sparse: rgb(241,194,27) None
-    content_extract: rgb(8,189,186) None
-    content_match: rgb(66,190,101) None
-    device_id_major: rgb(190,149,255) None
-    device_id_sep: rgb(82,82,82) None
-    device_id_minor: rgb(190,149,255) None
-    git_branch: rgb(190,149,255) None
-    git_insertions: rgb(66,190,101) None
-    git_deletions: rgb(238,83,150) None
-    git_status_current: rgb(82,82,82) None
-    git_status_modified: rgb(210,161,6) None
-    git_status_staged: rgb(66,190,101) None
-    git_status_new: rgb(66,190,101) None bold
-    git_status_ignored: rgb(82,82,82) None
-    git_status_conflicted: rgb(238,83,150) None
-    git_status_other: rgb(238,83,150) None
-    selected_line: None rgb(57,57,57) / None rgb(38,38,38)
-    char_match: rgb(241,194,27) None bold
-    file_error: rgb(238,83,150) None
-    flag_label: rgb(82,82,82) rgb(38,38,38)
-    flag_value: rgb(51,177,255) rgb(38,38,38) bold
-    input: rgb(242,244,248) rgb(38,38,38) / rgb(221,225,230) None
-    status_error: rgb(22,22,22) rgb(238,83,150)
-    status_job: rgb(241,194,27) rgb(57,57,57)
-    status_normal: rgb(221,225,230) rgb(38,38,38) / rgb(82,82,82) rgb(38,38,38)
-    status_italic: rgb(130,207,255) rgb(38,38,38) / rgb(82,82,82) rgb(38,38,38)
-    status_bold: rgb(242,244,248) rgb(38,38,38) bold / rgb(82,82,82) rgb(38,38,38)
-    status_code: rgb(190,149,255) rgb(38,38,38) / rgb(82,82,82) rgb(38,38,38)
-    status_ellipsis: rgb(82,82,82) rgb(22,22,22) / rgb(82,82,82) rgb(38,38,38)
-    purpose_normal: rgb(221,225,230) rgb(38,38,38)
-    purpose_italic: rgb(130,207,255) rgb(38,38,38)
-    purpose_bold: rgb(242,244,248) rgb(38,38,38) bold
-    purpose_ellipsis: rgb(221,225,230) rgb(38,38,38)
-    scrollbar_track: rgb(38,38,38) None
-    scrollbar_thumb: rgb(82,82,82) None / rgb(57,57,57) None
-    help_paragraph: rgb(221,225,230) None
-    help_bold: rgb(51,177,255) None bold
-    help_italic: rgb(130,207,255) None
-    help_code: rgb(221,225,230) rgb(38,38,38)
-    help_headers: rgb(51,177,255) None
-    help_table_border: rgb(57,57,57) None
-    preview: rgb(221,225,230) rgb(15,15,15) / rgb(82,82,82) rgb(15,15,15)
-    preview_title: rgb(242,244,248) rgb(38,38,38) / rgb(221,225,230) rgb(38,38,38)
-    preview_line_number: rgb(82,82,82) rgb(38,38,38)
-    preview_separator: rgb(57,57,57) None
-    preview_match: None rgb(8,189,186)
-    diff_line_number: rgb(82,82,82) rgb(38,38,38)
-    diff_added: rgb(66,190,101) rgb(38,38,38)
-    diff_removed: rgb(238,83,150) rgb(38,38,38)
-    hex_null: rgb(57,57,57) None
-    hex_ascii_graphic: rgb(221,225,230) None
-    hex_ascii_whitespace: rgb(210,161,6) None
-    hex_ascii_other: rgb(241,194,27) None
-    hex_non_ascii: rgb(238,83,150) None
-    staging_area_title: rgb(242,244,248) rgb(38,38,38) / rgb(221,225,230) rgb(57,57,57)
-    mode_command_mark: rgb(82,82,82) rgb(51,177,255) bold
-    good_to_bad_0: rgb(66,190,101)
-    good_to_bad_1: rgb(66,190,101)
-    good_to_bad_2: rgb(8,189,186)
-    good_to_bad_3: rgb(8,189,186)
-    good_to_bad_4: rgb(61,219,217)
-    good_to_bad_5: rgb(210,161,6)
-    good_to_bad_6: rgb(241,194,27)
-    good_to_bad_7: rgb(238,83,150)
-    good_to_bad_8: rgb(238,83,150)
-    good_to_bad_9: rgb(238,83,150)
+    default: rgb(230,230,230) rgb(33,33,33) / rgb(163,163,163) rgb(23,23,23)
+    tree: rgb(64,64,64) None
+    parent: rgb(163,163,163) None
+    file: rgb(230,230,230) None / rgb(163,163,163) None
+    directory: rgb(121,186,255) None bold / rgb(121,186,255) None
+    exe: rgb(155,217,120) None
+    link: rgb(96,227,223) None
+    pruning: rgb(163,163,163) None Italic
+    perm__: rgb(163,163,163) None
+    perm_r: rgb(237,185,68) None
+    perm_w: rgb(255,112,102) None
+    perm_x: rgb(155,217,120) None
+    owner: rgb(192,156,255) None
+    group: rgb(255,139,204) None
+    count: rgb(192,156,255) rgb(43,43,43)
+    dates: rgb(177,217,255) None
+    sparse: rgb(246,213,82) None
+    content_extract: rgb(64,198,188) None
+    content_match: rgb(155,217,120) None
+    device_id_major: rgb(192,156,255) None
+    device_id_sep: rgb(163,163,163) None
+    device_id_minor: rgb(192,156,255) None
+    git_branch: rgb(192,156,255) None
+    git_insertions: rgb(155,217,120) None
+    git_deletions: rgb(255,112,102) None
+    git_status_current: rgb(163,163,163) None
+    git_status_modified: rgb(237,185,68) None
+    git_status_staged: rgb(155,217,120) None
+    git_status_new: rgb(155,217,120) None bold
+    git_status_ignored: rgb(163,163,163) None
+    git_status_conflicted: rgb(255,112,102) None
+    git_status_other: rgb(255,112,102) None
+    selected_line: None rgb(64,64,64) / None rgb(43,43,43)
+    char_match: rgb(246,213,82) None bold
+    file_error: rgb(255,112,102) None
+    flag_label: rgb(163,163,163) rgb(43,43,43)
+    flag_value: rgb(121,186,255) rgb(43,43,43) bold
+    input: rgb(250,250,250) rgb(43,43,43) / rgb(230,230,230) None
+    status_error: rgb(33,33,33) rgb(255,112,102)
+    status_job: rgb(246,213,82) rgb(64,64,64)
+    status_normal: rgb(230,230,230) rgb(43,43,43) / rgb(163,163,163) rgb(43,43,43)
+    status_italic: rgb(177,217,255) rgb(43,43,43) / rgb(163,163,163) rgb(43,43,43)
+    status_bold: rgb(250,250,250) rgb(43,43,43) bold / rgb(163,163,163) rgb(43,43,43)
+    status_code: rgb(192,156,255) rgb(43,43,43) / rgb(163,163,163) rgb(43,43,43)
+    status_ellipsis: rgb(163,163,163) rgb(33,33,33) / rgb(163,163,163) rgb(43,43,43)
+    purpose_normal: rgb(230,230,230) rgb(43,43,43)
+    purpose_italic: rgb(177,217,255) rgb(43,43,43)
+    purpose_bold: rgb(250,250,250) rgb(43,43,43) bold
+    purpose_ellipsis: rgb(230,230,230) rgb(43,43,43)
+    scrollbar_track: rgb(43,43,43) None
+    scrollbar_thumb: rgb(163,163,163) None / rgb(64,64,64) None
+    help_paragraph: rgb(230,230,230) None
+    help_bold: rgb(121,186,255) None bold
+    help_italic: rgb(177,217,255) None
+    help_code: rgb(230,230,230) rgb(43,43,43)
+    help_headers: rgb(121,186,255) None
+    help_table_border: rgb(64,64,64) None
+    preview: rgb(230,230,230) rgb(23,23,23) / rgb(163,163,163) rgb(23,23,23)
+    preview_title: rgb(250,250,250) rgb(43,43,43) / rgb(230,230,230) rgb(43,43,43)
+    preview_line_number: rgb(163,163,163) rgb(43,43,43)
+    preview_separator: rgb(64,64,64) None
+    preview_match: None rgb(64,198,188)
+    diff_line_number: rgb(163,163,163) rgb(43,43,43)
+    diff_added: rgb(155,217,120) rgb(43,43,43)
+    diff_removed: rgb(255,112,102) rgb(43,43,43)
+    hex_null: rgb(64,64,64) None
+    hex_ascii_graphic: rgb(230,230,230) None
+    hex_ascii_whitespace: rgb(237,185,68) None
+    hex_ascii_other: rgb(246,213,82) None
+    hex_non_ascii: rgb(255,112,102) None
+    staging_area_title: rgb(250,250,250) rgb(43,43,43) / rgb(230,230,230) rgb(64,64,64)
+    mode_command_mark: rgb(163,163,163) rgb(121,186,255) bold
+    good_to_bad_0: rgb(155,217,120)
+    good_to_bad_1: rgb(155,217,120)
+    good_to_bad_2: rgb(64,198,188)
+    good_to_bad_3: rgb(64,198,188)
+    good_to_bad_4: rgb(96,227,223)
+    good_to_bad_5: rgb(237,185,68)
+    good_to_bad_6: rgb(246,213,82)
+    good_to_bad_7: rgb(255,112,102)
+    good_to_bad_8: rgb(255,112,102)
+    good_to_bad_9: rgb(255,112,102)
 }

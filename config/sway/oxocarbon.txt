@@ -1,21 +1,22 @@
-# Oxocarbon — IBM Carbon dark
+# Kill la Kill
 # https://github.com/nyoom-engineering/oxocarbon
 
-set $base       #161616
-set $mantle     #0f0f0f
-set $surface    #262626
-set $overlay    #393939
-set $muted      #525252
-set $text       #dde1e6
-set $bright     #f2f4f8
+set $base       #212121
+set $mantle     #171717
+set $surface    #2b2b2b
+set $overlay    #404040
+set $muted      #a3a3a3
+set $text       #e6e6e6
+set $bright     #fafafa
 
-set $blue       #33b1ff
-set $lightblue  #82cfff
-set $yellow     #d2a106
-set $brightyellow #f1c21b
-set $cyan       #3ddbd9
-set $teal       #08bdba
-set $green      #42be65
-set $magenta    #ee5396
-set $pink       #ff7eb6
-set $purple     #be95ff
+set $blue       #79baff
+set $lightblue  #b1d9ff
+set $yellow     #edb944
+set $brightyellow #f6d552
+set $cyan       #60e3df
+set $teal       #40c6bc
+set $green      #9bd978
+set $red        #ff7066
+set $pink       #ff8bcc
+set $purple     #c09cff
+set $orange     #ff9052

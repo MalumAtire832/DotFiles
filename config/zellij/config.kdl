@@ -676,22 +676,22 @@ default_mode "normal"
 // host_notification_protocol "auto"
 
 // ---------------------------------------------------------------------------
-// Oxocarbon — IBM Carbon dark
+// Kill la Kill
 // https://github.com/nyoom-engineering/oxocarbon
-// Yellow is IBM Carbon yellow-30; upstream Oxocarbon ships no yellow at all.
+// Yellow is Senketsu gold; upstream Oxocarbon ships no yellow at all.
 // ---------------------------------------------------------------------------
 themes {
     oxocarbon {
-        bg      "#262626"
-        fg      "#dde1e6"
-        black   "#161616"
-        red     "#ee5396"
-        green   "#42be65"
-        yellow  "#f1c21b"
-        blue    "#33b1ff"
-        magenta "#be95ff"
-        cyan    "#3ddbd9"
-        white   "#f2f4f8"
-        orange  "#ff7eb6"
+        bg      "#2b2b2b"
+        fg      "#e6e6e6"
+        black   "#212121"
+        red     "#ff7066"
+        green   "#9bd978"
+        yellow  "#f6d552"
+        blue    "#79baff"
+        magenta "#ff8bcc"
+        cyan    "#60e3df"
+        white   "#fafafa"
+        orange  "#ff9052"
     }
 }

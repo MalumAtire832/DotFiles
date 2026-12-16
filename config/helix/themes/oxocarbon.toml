@@ -43,8 +43,8 @@
 "variable" = "fg"
 "variable.builtin" = "fg"
 "variable.parameter" = "fg"
-"variable.other.member" = "magenta"
-"variable.other.member.private" = "magenta"
+"variable.other.member" = "red"
+"variable.other.member.private" = "red"
 
 "label" = "lightblue"
 
@@ -85,14 +85,14 @@
 
 # Markup
 
-"markup.heading" = "magenta"
-"markup.heading.marker" = "magenta"
-"markup.heading.1" = "magenta"
-"markup.heading.2" = "magenta"
-"markup.heading.3" = "magenta"
-"markup.heading.4" = "magenta"
-"markup.heading.5" = "magenta"
-"markup.heading.6" = "magenta"
+"markup.heading" = "red"
+"markup.heading.marker" = "red"
+"markup.heading.1" = "red"
+"markup.heading.2" = "red"
+"markup.heading.3" = "red"
+"markup.heading.4" = "red"
+"markup.heading.5" = "red"
+"markup.heading.6" = "red"
 "markup.list" = "cyan"
 "markup.list.numbered" = "cyan"
 "markup.list.unnumbered" = "cyan"
@@ -114,8 +114,8 @@
 
 "diff.plus" = "teal"
 "diff.plus.gutter" = "teal"
-"diff.minus" = "magenta"
-"diff.minus.gutter" = "magenta"
+"diff.minus" = "red"
+"diff.minus.gutter" = "red"
 "diff.delta" = "blue"
 "diff.delta.gutter" = "blue"
 "diff.delta.moved" = "purple"
@@ -130,7 +130,7 @@
 "ui.cursor.normal" = { fg = "base", bg = "blue" }
 "ui.cursor.insert" = { fg = "base", bg = "pink" }
 "ui.cursor.select" = { fg = "base", bg = "purple" }
-"ui.cursor.match" = { fg = "base", bg = "brightblue" }
+"ui.cursor.match" = { fg = "base", bg = "orange" }
 "ui.cursor.primary" = { fg = "base", bg = "bright" }
 "ui.cursor.primary.normal" = { fg = "base", bg = "blue" }
 "ui.cursor.primary.insert" = { fg = "base", bg = "pink" }
@@ -160,7 +160,7 @@
 
 "ui.picker.header" = { fg = "gray40" }
 "ui.picker.header.column" = { fg = "gray40" }
-"ui.picker.header.column.active" = { fg = "brightblue", modifiers = ["bold"] }
+"ui.picker.header.column.active" = { fg = "orange", modifiers = ["bold"] }
 
 "ui.text" = "fg"
 "ui.text.focus" = { fg = "bright", bg = "gray30", modifiers = ["bold"] }
@@ -188,40 +188,40 @@
 "ui.menu.selected" = { fg = "bright", bg = "gray30", modifiers = ["bold"] }
 "ui.menu.scroll" = { fg = "cyan", bg = "gray30" }
 
-"ui.debug.breakpoint" = { fg = "magenta" }
+"ui.debug.breakpoint" = { fg = "red" }
 "ui.debug.active" = { fg = "yellow" }
 
 # Diagnostics
 
 "diagnostic" = { fg = "gray40" }
-"diagnostic.error" = { underline = { color = "magenta", style = "curl" } }
+"diagnostic.error" = { underline = { color = "red", style = "curl" } }
 "diagnostic.warning" = { underline = { color = "yellow", style = "curl" } }
 "diagnostic.info" = { underline = { color = "blue", style = "curl" } }
 "diagnostic.hint" = { underline = { color = "fg", style = "curl" } }
 "diagnostic.unnecessary" = { modifiers = ["dim"] }
 "diagnostic.deprecated" = { modifiers = ["crossed_out"] }
 
-"error" = "magenta"
+"error" = "red"
 "warning" = "yellow"
 "info" = "blue"
 "hint" = "fg"
 
 [palette]
-# Oxocarbon's own base00..base15, named for what they do here.
-base      = "#161616"  # base00
-surface   = "#262626"  # base01
-gray30    = "#393939"  # base02
-gray40    = "#525252"  # base03
-fg        = "#d0d0d0"  # base04
-bright    = "#f2f2f2"  # base05
+# Kill la Kill using Oxocarbon’s base00..base15, named for what they do here.
+base      = "#212121"  # base00
+surface   = "#2b2b2b"  # base01
+gray30    = "#404040"  # base02
+gray40    = "#a3a3a3"  # base03
+fg        = "#e6e6e6"  # base04
+bright    = "#fafafa"  # base05
 white     = "#ffffff"  # base06
-teal      = "#08bdba"  # base07
-cyan      = "#3ddbd9"  # base08
-blue      = "#78a9ff"  # base09
-magenta   = "#ee5396"  # base10
-brightblue = "#33b1ff" # base11
-pink      = "#ff7eb6"  # base12
-green     = "#42be65"  # base13
-purple    = "#be95ff"  # base14
-lightblue = "#82cfff"  # base15
-yellow    = "#f1c21b"  # IBM Carbon yellow-30, not part of upstream Oxocarbon
+teal      = "#40c6bc"  # base07
+cyan      = "#60e3df"  # base08
+blue      = "#79baff"  # base09
+red   = "#ff7066"  # base10
+orange = "#ff9052" # base11
+pink      = "#ff8bcc"  # base12
+green     = "#9bd978"  # base13
+purple    = "#c09cff"  # base14
+lightblue = "#b1d9ff"  # base15
+yellow    = "#f6d552"  # Senketsu gold, not part of upstream Oxocarbon

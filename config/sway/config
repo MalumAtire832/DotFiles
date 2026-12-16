@@ -28,9 +28,9 @@ output $monitor_left   resolution 2560x1440@60Hz  position 0    0 scale 1 transf
 output $monitor_center resolution 3840x2160@120Hz position 1440 0 scale 1
 output $monitor_right  resolution 2560x1440@60Hz  position 5280 0 scale 1 transform 90
 
-output $monitor_left   bg $surface solid_color
-output $monitor_center bg ~/.config/sway/wallpapers/wallpaper_center_1.jpg fill
-output $monitor_right  bg $surface solid_color
+output $monitor_left   bg ~/.config/sway/wallpapers/wallpaper_left_2.png fill
+output $monitor_center bg ~/.config/sway/wallpapers/wallpaper_center_2.png fill
+output $monitor_right  bg ~/.config/sway/wallpapers/wallpaper_right_2.png fill
 
 # "auto" picks vertical or horizontal per workspace based on which way it's
 # longer, which — since $monitor_left/$monitor_right are rotated 90/270 into
@@ -296,11 +296,11 @@ bindsym $mod+r exec "~/.config/sway/show-resize.sh &"; mode "resize"
     font "Roboto" 11
 
 # window colours: border background text #
-    client.focused          $blue    $blue    $base   $blue    $blue
+    client.focused          $orange    $orange    $base   $orange    $orange
     client.focused_inactive $surface $base    $muted  $surface $surface
     client.unfocused        $surface $base    $muted  $surface $surface
     client.placeholder      $surface $base    $muted  $surface $surface
-    client.urgent           $magenta $magenta $base   $magenta $magenta
+    client.urgent           $red $red $base   $red $red
     client.background       $base
 
 # gtk settings #
