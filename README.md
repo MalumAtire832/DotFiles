@@ -22,8 +22,8 @@ pointing back into it, created by `install.sh`.
 
 The bare desktop, and a session with a few of the themed applications open:
 
-![Bare desktop](docs/screenshot_desktop.png)
-![Themed applications](docs/screenshot_apps.png)
+![Bare desktop](docs/klk-desktop.png)
+![Themed applications](docs/klk-apps.png)
 
 ## Applications
 
