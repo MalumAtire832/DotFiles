@@ -53,22 +53,30 @@ for out in "$@"; do
         echo "$out: link is fine"
     else
         echo "$out: $want not offered, re-enabling the output"
-        swaymsg -q output "$out" disable
+        swaymsg output "$out" disable
         sleep 2
-        swaymsg -q output "$out" enable
+        swaymsg output "$out" enable
         sleep 3
     fi
 
     if ! offers_full_mode "$out"; then
         echo "$out: still slow, forcing a hotplug (needs sudo)"
         # debugfs names the GPU by PCI address, not by card number.
-        pci=$(basename "$(readlink -f /sys/class/drm/card*-"$out"/device)")
-        sudo sh -c "echo 1 > /sys/kernel/debug/dri/$pci/$out/trigger_hotplug"
-        sleep 3
+        pci=$(basename "$(readlink -f /sys/class/drm/card*-"$out"/device/device)")
+        # A connect event alone can leave the reduced mode list intact.
+        # Reconnect on shell exit even if the wait is interrupted.
+        sudo sh -eu -c '
+            hotplug=$1
+            reconnect() { echo 1 > "$hotplug"; }
+            trap reconnect EXIT
+            echo 0 > "$1"
+            sleep 3
+        ' sh "/sys/kernel/debug/dri/$pci/$out/trigger_hotplug"
+        sleep 4
     fi
 
     if offers_full_mode "$out"; then
-        swaymsg -q output "$out" mode "$want@$rate"
+        swaymsg output "$out" mode "$want@$rate"
         echo "$out: set to $want@$rate"
     else
         echo "$out: still no $want; try turning the monitor off and on" >&2
