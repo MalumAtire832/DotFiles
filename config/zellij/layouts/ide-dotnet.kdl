@@ -6,8 +6,6 @@ layout {
         pane {
             pane {
                 name "Editor"
-                // Started with no file, so nvim opens its file tree itself
-                // (config/nvim/lua/config/autocmds.lua).
                 command "nvim"
                 size "80%"
             }

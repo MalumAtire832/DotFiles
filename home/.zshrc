@@ -101,10 +101,10 @@ source $ZSH/oh-my-zsh.sh
 # ---------------------------------------------------------------------------
 # Editor, and broot as a standalone file browser
 #
-# nvim (LazyVim, config/nvim) is the editor and owns its own file tree; the
-# zellij layouts start it directly. broot is no longer part of the layouts and
-# is kept for browsing from a plain shell, where its stock Enter opens a text
-# file in $EDITOR and anything else with xdg-open.
+# nvim (config/nvim) is the editor, and the IDE: file tree, editor splits and
+# a console panel in one window. broot is kept for browsing from a plain shell,
+# where its stock Enter opens a text file in $EDITOR and anything else with
+# xdg-open.
 #
 # EDITOR is set here rather than in the block above so it reads as one with
 # the editor choice. Re-enabling the SSH conditional above means moving these
@@ -134,25 +134,12 @@ br() {
 }
 
 # ---------------------------------------------------------------------------
-# The "ide" zellij layouts (config/zellij/layouts/ide.kdl, ide-<language>.kdl)
-#
-# Its nvim pane sets no cwd of its own, so on a fresh session
-# it falls back to zellij's own default, which is $HOME rather than the
-# directory this was run from (confirmed by inspecting a running session's
-# `zellij action dump-layout`: an unset session cwd resolves to $HOME, not
-# the invoking shell's $PWD). `options --default-cwd` overrides that for
-# this invocation only, so the panes start where you actually are, and nvim's
-# file tree opens on that directory.
-#
-# An optional first argument names a language, selecting the ide-<language>
-# layout (e.g. `ide dotnet` -> ide-dotnet.kdl) instead of the plain one.
+# ide [folder]: nvim as an IDE on a project folder, the current one by
+# default. nvim lays out the tree, the editor and the console panel itself
+# (config/nvim/lua/ide/) whenever it starts on a folder.
 # ---------------------------------------------------------------------------
 ide() {
-    local layout="ide"
-    if [ -n "$1" ]; then
-        layout="ide-$1"
-    fi
-    zellij --layout "$layout" options --default-cwd "$PWD"
+    nvim "${1:-.}"
 }
 
 # ---------------------------------------------------------------------------

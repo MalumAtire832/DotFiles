@@ -4,14 +4,12 @@ layout {
             plugin location="tab-bar"
         }
         pane {
-            // nvim holds the file tree, open files and splits itself, so it
-            // gets the wider half of the top row; the rest is a second shell
-            // for describe and logs beside the manifest being edited.
+            // nvim holds open files and splits itself, so it gets the wider
+            // half of the top row; the rest is a second shell for describe
+            // and logs beside the manifest being edited.
             pane split_direction="vertical" size="65%" {
                 pane {
                     name "Editor"
-                    // Started with no file, so nvim opens its file tree
-                    // itself (config/nvim/lua/config/autocmds.lua).
                     command "nvim"
                     size "62%"
                 }

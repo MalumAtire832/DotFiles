@@ -1,0 +1,199 @@
+-- The bar at the top of every editor split, in place of a status line along
+-- the bottom of the screen:
+--
+--   NORMAL  main.rs  config.rs ●                      E1 W2  rust  14:9
+--   └ mode  └ this split's own tabs                   └ this split's status
+--
+-- The mode box only appears in the focused split and is a fixed 10 columns,
+-- so the tabs never shift when the mode changes. Splits that are not focused
+-- are drawn dimmer.
+--
+-- Tabs belong to a split, as editor groups do in VS Code: a file opened in a
+-- split joins that split's tabs, and Shift+Left/Right cycle through them.
+-- Neovim itself only keeps one global list of open files, so the per-split
+-- lists are kept here, in the window variable `ide_tabs`.
+
+local M = {}
+
+local MODES = {
+  n = { "NORMAL", "IdeModeNormal" },
+  i = { "INSERT", "IdeModeInsert" },
+  v = { "VISUAL", "IdeModeVisual" },
+  V = { "V-LINE", "IdeModeVisual" },
+  ["\22"] = { "V-BLOCK", "IdeModeVisual" },
+  s = { "SELECT", "IdeModeVisual" },
+  S = { "S-LINE", "IdeModeVisual" },
+  ["\19"] = { "S-BLOCK", "IdeModeVisual" },
+  R = { "REPLACE", "IdeModeReplace" },
+  c = { "COMMAND", "IdeModeCommand" },
+  t = { "TERMINAL", "IdeModeTerminal" },
+}
+local MODE_WIDTH = 10
+
+local function highlights()
+  local set = vim.api.nvim_set_hl
+  set(0, "IdeModeNormal", { fg = "#171717", bg = "#ff9052", bold = true })
+  set(0, "IdeModeInsert", { fg = "#171717", bg = "#9bd978", bold = true })
+  set(0, "IdeModeVisual", { fg = "#171717", bg = "#c09cff", bold = true })
+  set(0, "IdeModeReplace", { fg = "#171717", bg = "#ff7066", bold = true })
+  set(0, "IdeModeCommand", { fg = "#171717", bg = "#f6d552", bold = true })
+  set(0, "IdeModeTerminal", { fg = "#171717", bg = "#60e3df", bold = true })
+  set(0, "WinBar", { fg = "#e6e6e6", bg = "#2b2b2b" })
+  set(0, "WinBarNC", { fg = "#8f8f8f", bg = "#1f1f1f" })
+  set(0, "IdeTab", { fg = "#b7b7b7", bg = "#2b2b2b" })
+  set(0, "IdeTabActive", { fg = "#fafafa", bg = "#212121", bold = true })
+  set(0, "IdeTabNC", { fg = "#8f8f8f", bg = "#1f1f1f" })
+  set(0, "IdeTabActiveNC", { fg = "#b7b7b7", bg = "#262626" })
+  set(0, "IdeError", { fg = "#ff7066", bg = "#2b2b2b" })
+  set(0, "IdeWarn", { fg = "#edb944", bg = "#2b2b2b" })
+end
+
+--- An editor split: a normal window showing a file, not the tree, the panel
+--- or a popup.
+function M.is_editor(win)
+  if vim.api.nvim_win_get_config(win).relative ~= "" then
+    return false
+  end
+  local buf = vim.api.nvim_win_get_buf(win)
+  return vim.bo[buf].buftype == "" and vim.bo[buf].filetype ~= "NvimTree"
+end
+
+local function tabbable(buf)
+  return vim.api.nvim_buf_is_valid(buf) and vim.bo[buf].buftype == "" and vim.bo[buf].buflisted
+end
+
+--- This split's tabs, oldest first. A split that has none yet starts with the
+--- file it shows.
+function M.tabs(win)
+  local tabs = vim.tbl_filter(tabbable, vim.w[win].ide_tabs or {})
+  local current = vim.api.nvim_win_get_buf(win)
+  if tabbable(current) and not vim.tbl_contains(tabs, current) then
+    table.insert(tabs, current)
+  end
+  vim.w[win].ide_tabs = tabs
+  return tabs
+end
+
+--- Shift+Left/Right: the previous or next tab of the current split.
+function M.cycle(step)
+  local win = vim.api.nvim_get_current_win()
+  local tabs = M.tabs(win)
+  if #tabs < 2 then
+    return
+  end
+  local i = vim.fn.index(tabs, vim.api.nvim_win_get_buf(win)) + 1
+  vim.api.nvim_win_set_buf(win, tabs[(i - 1 + step) % #tabs + 1])
+end
+
+--- Close the current tab of the current split. The file itself is closed too
+--- once no split has a tab for it; a file with unsaved changes is kept open.
+function M.close()
+  local win = vim.api.nvim_get_current_win()
+  local buf = vim.api.nvim_win_get_buf(win)
+  if vim.bo[buf].modified then
+    vim.notify("Unsaved changes: save first (:w), or discard them (:e!)", vim.log.levels.WARN)
+    return
+  end
+  local tabs = vim.tbl_filter(function(b) return b ~= buf end, M.tabs(win))
+  vim.w[win].ide_tabs = tabs
+  if #tabs > 0 then
+    vim.api.nvim_win_set_buf(win, tabs[#tabs])
+  else
+    local editors = vim.tbl_filter(M.is_editor, vim.api.nvim_tabpage_list_wins(0))
+    if #editors > 1 then
+      vim.api.nvim_win_close(win, false)
+    else
+      vim.api.nvim_win_set_buf(win, vim.api.nvim_create_buf(true, false))
+    end
+  end
+  for _, other in ipairs(vim.api.nvim_list_wins()) do
+    if vim.tbl_contains(vim.w[other].ide_tabs or {}, buf) or vim.api.nvim_win_get_buf(other) == buf then
+      return
+    end
+  end
+  vim.api.nvim_buf_delete(buf, {})
+end
+
+local function centred(text)
+  local left = math.floor((MODE_WIDTH - #text) / 2)
+  return string.rep(" ", left) .. text .. string.rep(" ", MODE_WIDTH - #text - left)
+end
+
+-- Text going into the bar is read as a statusline expression, where % starts
+-- an item: `%{...}` in a file name would run as code. Doubling every % makes
+-- it plain text.
+local function escape(text)
+  return (text:gsub("%%", "%%%%"))
+end
+
+local function name(buf)
+  local path = vim.api.nvim_buf_get_name(buf)
+  return escape(path == "" and "[new]" or vim.fn.fnamemodify(path, ":t"))
+end
+
+--- The bar's contents for the window being drawn.
+function M.render()
+  local win = vim.g.statusline_winid
+  local focused = win == vim.api.nvim_get_current_win()
+  local buf = vim.api.nvim_win_get_buf(win)
+  local parts = {}
+
+  if focused then
+    local mode = MODES[vim.api.nvim_get_mode().mode:sub(1, 1)] or MODES.n
+    table.insert(parts, "%#" .. mode[2] .. "#" .. centred(mode[1]))
+  end
+
+  -- %< truncates the tabs from the left when they do not fit, so the status
+  -- on the right is never pushed off.
+  table.insert(parts, "%<")
+  for _, tab in ipairs(M.tabs(win)) do
+    local group = (tab == buf) and "IdeTabActive" or "IdeTab"
+    if not focused then
+      group = group .. "NC"
+    end
+    local mark = vim.bo[tab].modified and " ●" or ""
+    table.insert(parts, "%#" .. group .. "#  " .. name(tab) .. mark .. "  ")
+  end
+
+  table.insert(parts, (focused and "%#WinBar#" or "%#WinBarNC#") .. "%=")
+  local count = vim.diagnostic.count(buf)
+  local errors = count[vim.diagnostic.severity.ERROR] or 0
+  local warnings = count[vim.diagnostic.severity.WARN] or 0
+  if errors > 0 then
+    table.insert(parts, (focused and "%#IdeError#" or "") .. "E" .. errors .. " ")
+  end
+  if warnings > 0 then
+    table.insert(parts, (focused and "%#IdeWarn#" or "") .. "W" .. warnings .. " ")
+  end
+  local pos = vim.api.nvim_win_get_cursor(win)
+  table.insert(parts, (focused and "%#WinBar#" or "%#WinBarNC#") .. " " .. escape(vim.bo[buf].filetype) .. "  " .. pos[1] .. ":" .. (pos[2] + 1) .. "  ")
+  return table.concat(parts)
+end
+
+function M.setup()
+  highlights()
+  local group = vim.api.nvim_create_augroup("IdeBar", {})
+  vim.api.nvim_create_autocmd("ColorScheme", { group = group, callback = highlights })
+
+  -- Only editor splits get the bar; the tree and the panel set their own.
+  vim.api.nvim_create_autocmd({ "BufWinEnter", "WinNew", "FileType" }, {
+    group = group,
+    callback = function()
+      local win = vim.api.nvim_get_current_win()
+      if M.is_editor(win) then
+        vim.wo[win].winbar = "%!v:lua.require'ide.bar'.render()"
+        M.tabs(win)
+      end
+    end,
+  })
+  -- A new split starts its own group of tabs with just the file it shows:
+  -- window variables are not copied by :split, so `ide_tabs` starts empty.
+  vim.api.nvim_create_autocmd({ "ModeChanged", "DiagnosticChanged" }, {
+    group = group,
+    callback = function()
+      vim.cmd.redrawstatus({ bang = true })
+    end,
+  })
+end
+
+return M

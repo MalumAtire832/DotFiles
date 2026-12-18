@@ -33,7 +33,7 @@ The bare desktop, and a session with a few of the themed applications open:
 | [waybar](https://github.com/Alexays/Waybar) | Two bars: a full one on the centre monitor and a workspaces-only bar on the side monitors, both bottom-anchored. Adds custom modules for AMD GPU load, VRAM and temperature, a cava audio visualiser, and battery levels for connected wireless peripherals. |
 | [rofi](https://github.com/davatorium/rofi) | Application launcher and power menu. Both themes import one shared palette from `colors.rasi`, so the colours are defined in a single place. |
 | [kitty](https://sw.kovidgoyal.net/kitty/) | Kill la Kill colours, JetBrains Mono Nerd Font at 12pt, beam cursor, 95% background opacity. |
-| [Neovim](https://neovim.io) | The editor: a stock [LazyVim](https://www.lazyvim.org) with the YAML and JSON extras, a Kubernetes schema for manifests, and Junketsu highlighting over oxocarbon.nvim. See [Editing](#editing). |
+| [Neovim](https://neovim.io) | The editor and IDE, set up by hand: a file tree, editor splits with their own tabs, a console panel, and language support for Kubernetes YAML, Rust, Go and C#. See [Editing](#editing). |
 | [helix](https://helix-editor.com) | The previous editor, kept for now. Oxocarbon theme, shipped locally in `themes/` rather than relied on from upstream. C# language configuration. |
 | [btop](https://github.com/aristocratos/btop) | Oxocarbon theme with gradient ramps for the CPU, memory and temperature meters. |
 | [cava](https://github.com/karlstav/cava) | Eight-stop gradient from blue through gold to violet, plus GLSL shaders for the OpenGL output. |
@@ -60,7 +60,7 @@ The Kill la Kill palette is defined once per tool in a dedicated palette file:
 | rofi | `config/rofi/colors.rasi` |
 | btop | `config/btop/themes/oxocarbon.theme` |
 | helix | `config/helix/themes/oxocarbon.toml` |
-| nvim | `config/nvim/lua/plugins/colorscheme.lua` |
+| nvim | none yet: Neovim's default colour scheme |
 | cava | `config/cava/config` |
 | mako | `config/mako/config` |
 | GTK 3 | `config/gtk-3.0/oxocarbon.css` |
@@ -173,7 +173,8 @@ Beyond the eleven applications above:
 | `rbenv` | zsh startup, via `.zprofile` |
 | `oh-my-zsh` | the shell; `home/.zshrc` is its config file |
 | `nvim`, `zellij` | the editor and its workspaces; see [Editing](#editing) |
-| `git`, `gcc`, `make`, `npm`, `unzip` | LazyVim's plugin, treesitter-parser and language-server installs |
+| `git`, `gcc`, `tree-sitter` | nvim's plugin and tree-sitter parser installs |
+| `rust-analyzer`, `gopls`, `csharp-ls`, `yaml-language-server` | nvim's language servers; see [Editing](#editing) |
 | `broot` | browsing files from a plain shell |
 | `lazygit` | the second tab of the `ide` zellij layout |
 | JetBrains Mono Nerd Font, Iosevka Nerd Font, Roboto | see [Fonts](#fonts) |
@@ -207,63 +208,85 @@ over the top of it.
 
 ## Editing
 
-The editor is Neovim running a stock LazyVim, and the work is split in two:
-nvim owns editing — the file tree, open files, splits — and zellij owns
-everything around it: consoles, a live pod watch, Claude and lazygit, which
-therefore survive quitting the editor.
+The editor is Neovim 0.12, set up by hand in `config/nvim` as an IDE: a
+handful of plugins, installed by Neovim's built-in `vim.pack`, and
+everything else Neovim's own. LazyVim was used before and dropped for
+bringing more than was asked for.
 
-`config/nvim` is the upstream LazyVim starter plus a few small changes:
+`ide` (or `nvim .`) opens a project folder in the IDE layout:
 
-- `lua/config/lazy.lua` imports the YAML and JSON extras: yaml-language-server
-  and json-language-server, both fed the SchemaStore catalogue, so
-  `package.json`, `tsconfig.json`, GitHub workflows and the like get
-  completion and checking by filename.
-- `lua/plugins/yaml.lua` applies the Kubernetes schema to every `.yaml` and
-  `.yml` under a `KubernetesProjects` directory, so a misspelt field such as
-  `replica:` is flagged as you type. SchemaStore alone recognises files by
-  name and cannot tell a manifest from any other YAML. A manifest elsewhere
-  opts in with `# yaml-language-server: $schema=kubernetes` on its first line.
-- `lua/plugins/colorscheme.lua` applies Junketsu over oxocarbon.nvim. Keys and
-  fields are blue, strings green, keywords violet and functions cyan.
-  Errors stay red and warnings gold. Use `:KlkTheme` to see the active preset.
-  Switch with `:KlkTheme Junketsu`, `:KlkTheme Senketsu` or `:KlkTheme Honnoji`.
-  Tab completes the names. Set `default_theme` in that file to change the
-  startup preset.
-- `lua/config/options.lua` sets absolute line numbers; `lua/config/autocmds.lua`
-  opens the file tree at start.
-- `lua/config/keymaps.lua` and `lua/plugins/explorer.lua` put the h/j/k/l
-  shortcuts on arrow keys (h/j/k/l are not a row on Dvorak), with the
-  modifier naming the layer, as on the rest of the desktop:
+```
+┌─────────┬────────────────────────────────────────────────────┐
+│         │ NORMAL  main.rs  config.rs ●        E1 W2 rust 14:9│
+│  tree   │  editor                                            │
+│         ├────────────────────────────────────────────────────┤
+│         │  Terminal                                          │
+└─────────┴────────────────────────────────────────────────────┘
+```
 
-  | Keys | Moves between |
-  |------|---------------|
-  | Super+arrows | sway windows |
-  | Alt+arrows | zellij panes |
-  | Ctrl+arrows | nvim splits: tree, file, side-by-side files |
-  | Shift+←/→ | open files, the tabs along the top |
-  | ←/→ in the tree | collapse / open or expand |
+- The tree runs the full height on the left and follows the file being
+  edited.
+- Each editor split has a bar at its top: the mode (focused split only), the
+  split's own tabs, and its status. There is no bar along the bottom.
+- The console panel sits under the editors at 15% of the height, with a
+  terminal. Ctrl+` hides and shows it.
+- The `:` and `/` command line and messages appear as popups, through noice.
 
-  Ctrl+arrows used to resize splits in LazyVim; drag a border with the mouse
-  instead. Ctrl+Shift+arrows are kitty's, for its own tabs.
+`nvim <file>` (as `git commit` or `kubectl edit` use it) gets a plain
+editor without the tree or panel.
 
-Plugins install themselves on first start. `<Space>` opens LazyVim's key
-hints; `<Space>e` toggles the file tree. The tree opens by itself when nvim
-starts on a folder or on nothing (`nvim`, `nvim .`), but not on a single
-file, which is mostly another program using nvim as `$EDITOR` (`kubectl
-edit`, `git commit`).
+| File | What it does |
+|------|--------------|
+| `init.lua` | options, and the language servers' folders on `PATH` |
+| `lua/plugins.lua` | nvim-lspconfig (server defaults), nvim-treesitter (highlighting parsers), nvim-tree (the tree), noice and nui (command-line popup), tiny-inline-diagnostic (problem messages) |
+| `lua/ide/` | the layout: `bar.lua` the split bars and per-split tabs, `panel.lua` the console panel, `init.lua` the start-up layout |
+| `lua/lsp.lua` | the servers; completion; how problems show; inlay hints; format on save; recognising Kubernetes manifests |
+| `lua/keymaps.lua` | the keys below, Tab to accept a completion |
+| `lsp/yamlls.lua`, `lsp/gopls.lua` | per-server settings |
 
-Three zellij layouts start nvim:
+Four languages are supported, each by its own server, installed outside
+this repository:
 
-| Layout | Start with | Contents |
-|--------|------------|----------|
-| `ide` | `ide` | nvim full width; a `Version Control` tab with lazygit |
-| `ide-dotnet` | `ide dotnet` | the same, with a shell below nvim for `dotnet` |
-| `k8s` | `zellij --layout k8s` | nvim beside `Console 2` on top, `Console 1` beside `kubectl get pods --watch` below; `Claude` and `Version Control` tabs |
+| Language | Server | Installed with |
+|----------|--------|----------------|
+| Kubernetes YAML | yaml-language-server | `npm install -g yaml-language-server` |
+| Rust | rust-analyzer | `rustup component add rust-analyzer` |
+| Go | gopls | `go install golang.org/x/tools/gopls@latest` |
+| C# | csharp-ls | `dotnet tool install -g csharp-ls` |
 
-`ide()` in `.zshrc` passes `--default-cwd` so the panes open where the shell
-was, not at `$HOME`; start `k8s` from the manifests' directory. Setting
-`default_layout` in `config.kdl` would make one of them the default for a
-bare `zellij`; it is deliberately not set.
+- Kubernetes manifests are recognised by their content (an `apiVersion:` and
+  a `kind:` line) in any project, and checked against the Kubernetes schema;
+  Helm templates are skipped. Other YAML gets SchemaStore's schemas by file
+  name, so docker-compose and CI files are checked as what they are.
+- Problems are wavy underlines (red error, amber warning, grey hint) with a
+  mark in the margin; the message shows only for the cursor's line.
+- Every file is formatted on save; Go's imports are tidied too.
+- Inlay hints (types written into the code in grey) are on for Rust and Go,
+  off for C#; Space c h toggles them.
+
+The language keys are Neovim's own defaults: `K` documentation, `gd` or
+`Ctrl+]` go to definition, `grr` find usages, `grn` rename, `gra` fix or
+refactor, `gri` implementation, `gO` outline, `]d` and `[d` next and previous
+problem. `:checkhealth vim.lsp` shows which servers are attached.
+
+h/j/k/l are not a row on Dvorak, so moving is on the arrow keys, with the
+modifier naming the layer, as on the rest of the desktop:
+
+| Keys | Moves between |
+|------|---------------|
+| Super+arrows | sway windows |
+| Ctrl+arrows | the IDE's tiles: tree, editor splits, panel (also from inside the panel's terminal) |
+| Shift+←/→ | the current split's tabs |
+
+Ctrl+Shift+arrows are kitty's, for its own tabs. The other keys are
+provisional until the key scheme is worked out: Space e the tree (W in the
+tree collapses all folders), Space x closes a tab, Space c f formats.
+
+Plugins and parsers install themselves on first start. There is no finder,
+colour scheme, debugger or test runner yet.
+
+zellij is no longer used for the IDE; `config/zellij` and its layouts remain
+until they are removed.
 
 ## Browsing files
 

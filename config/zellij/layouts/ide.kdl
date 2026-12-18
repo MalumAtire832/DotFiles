@@ -5,9 +5,6 @@ layout {
         }
         pane {
             name "Editor"
-            // The file tree lives inside nvim (LazyVim's explorer). Started
-            // with no file, nvim opens it itself
-            // (config/nvim/lua/config/autocmds.lua); <Space>e toggles it.
             command "nvim"
         }
         pane size=1 borderless=true {

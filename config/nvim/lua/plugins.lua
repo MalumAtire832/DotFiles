@@ -1,0 +1,69 @@
+-- Plugins, installed by Neovim's built-in vim.pack into
+-- ~/.local/share/nvim/site/pack/core/opt. The versions are pinned in
+-- nvim-pack-lock.json next to init.lua, which vim.pack writes itself.
+-- :lua vim.pack.update() fetches newer versions and shows what changed.
+
+vim.pack.add({
+  -- Default settings for each language server (command, file types, root
+  -- markers). It only provides lsp/<name>.lua files; lua/lsp.lua turns them on.
+  "https://github.com/neovim/nvim-lspconfig",
+  -- Installs the tree-sitter parsers that the highlighting comes from.
+  { src = "https://github.com/nvim-treesitter/nvim-treesitter", version = "main" },
+  -- The file tree on the left.
+  "https://github.com/nvim-tree/nvim-tree.lua",
+  -- Shows the : and / command line as a box in the middle of the screen and
+  -- messages briefly in a corner, instead of on the bottom row. nui.nvim is
+  -- the window library it draws with. Neovim 0.12's own `ui2` aims to do the
+  -- same; once it is no longer experimental, these two can go.
+  "https://github.com/MunifTanjim/nui.nvim",
+  "https://github.com/folke/noice.nvim",
+  -- The problem message of the cursor's line, in a small bubble at its end.
+  "https://github.com/rachartier/tiny-inline-diagnostic.nvim",
+})
+
+-- Parsers are compiled with the tree-sitter CLI the first time and kept;
+-- this is a no-op once they exist.
+local languages = {
+  "yaml", "rust", "go", "gomod", "gosum", "c_sharp",
+  "toml", "json", "lua", "markdown", "markdown_inline", "bash",
+}
+require("nvim-treesitter").install(languages)
+
+-- Neovim highlights with tree-sitter only when asked to, per buffer.
+vim.api.nvim_create_autocmd("FileType", {
+  callback = function(args)
+    if pcall(vim.treesitter.start, args.buf) then
+      vim.bo[args.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+    end
+  end,
+})
+
+require("nvim-tree").setup({
+  hijack_netrw = true,
+  -- The tree expands to and highlights the file being edited.
+  update_focused_file = { enable = true },
+  view = { width = 32 },
+  renderer = {
+    -- File-type icons would need another plugin; folders keep their arrows.
+    icons = { show = { file = false, folder = false } },
+  },
+  actions = { open_file = { window_picker = { enable = false } } },
+})
+
+require("noice").setup({
+  cmdline = { view = "cmdline_popup" },
+  messages = { enabled = true, view = "mini" },
+  -- Only the command line and messages: noice can take over LSP popups,
+  -- notifications and more, all left to Neovim here.
+  lsp = {
+    progress = { enabled = false },
+    hover = { enabled = false },
+    signature = { enabled = false },
+    message = { enabled = false },
+  },
+  notify = { enabled = false },
+})
+
+require("tiny-inline-diagnostic").setup({
+  preset = "modern",
+})

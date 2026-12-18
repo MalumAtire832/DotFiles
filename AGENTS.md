@@ -119,7 +119,7 @@ single source of truth, because none of these tools can share one:
 | rofi | `config/rofi/colors.rasi` |
 | btop | `config/btop/themes/oxocarbon.theme` |
 | helix | `config/helix/themes/oxocarbon.toml` |
-| nvim | `config/nvim/lua/plugins/colorscheme.lua`, overrides on top of the upstream `oxocarbon.nvim` plugin |
+| nvim | none yet: Neovim's default colour scheme, until one is written |
 | cava | `config/cava/config` |
 | mako | `config/mako/config` |
 | zellij | `config/zellij/config.kdl`, in a `themes` block rather than its own file |
@@ -142,47 +142,70 @@ The two GTK files are an exception only in shape, not in rule: `gtk.css` holds
 structural rules and `oxocarbon.css` holds the colours, so a rule in `gtk.css`
 names `@theme_header_bg` and never a hex code.
 
-### nvim owns editing, zellij owns everything else
+### nvim is the IDE
 
-The editor is Neovim with LazyVim, configured in `config/nvim`. The split is
-deliberate: nvim holds the file tree (LazyVim's Snacks explorer), open
-files and editor splits; zellij holds the consoles, the pod watch, the
-Claude tab and lazygit, which therefore survive quitting the editor. An
-earlier design did the opposite — broot as the tree and a script stacking
-one editor pane per file into zellij — and was removed because it rebuilt,
-outside the editor, what vim's own windows already do.
+The editor is Neovim 0.12, configured by hand in `config/nvim` with no
+distribution: a few plugins installed by the built-in `vim.pack`, everything
+else Neovim's own. LazyVim was tried and removed on 2026-12-18 because it
+brought keys, plugins and behaviour nobody had asked for and nobody could
+explain. Keep it that way: add a plugin only for something Neovim cannot do,
+and say in a comment why it is there.
+
+One nvim holds the whole IDE: the tree full height on the left, editor splits
+each with a bar at the top (mode, that split's own tabs, status), and a
+console panel under the editors. zellij used to hold the consoles and is no
+longer part of it. The design was worked out with the user decision by
+decision; README.md's "Editing" section describes the result. Do not
+reintroduce a bottom status line or a tab line across the top of the screen:
+the main monitor is a 43" TV, and both put text in a corner far from where
+the user looks, which is the problem this layout exists to solve.
 
 | File | What it states |
 |------|----------------|
-| `config/zellij/layouts/*.kdl` | `command "nvim"` with no file argument, which is what makes nvim open its tree |
-| `config/nvim/lua/config/autocmds.lua` | opens the tree at start for `nvim` and `nvim <dir>`, never for `nvim <file>` (`kubectl edit`, `git commit`); it checks for an open tree first, because `Snacks.explorer()` toggles and Snacks already opens one for `nvim <dir>` |
-| `home/.zshrc` | `EDITOR=nvim` |
-| `config/nvim/lua/config/lazy.lua` | the `lang.yaml` and `lang.json` extras, imported in the spec rather than enabled through `:LazyExtras` |
-| `config/nvim/lua/plugins/yaml.lua` | the Kubernetes schema and the directories it applies to |
+| `config/nvim/init.lua` | options, netrw off, no bottom bars, and a `PATH` that names the language servers' install folders |
+| `config/nvim/lua/plugins.lua` | the plugins (nvim-lspconfig, nvim-treesitter on `main`, nvim-tree, noice + nui, tiny-inline-diagnostic) and the tree-sitter parsers |
+| `config/nvim/lua/ide/bar.lua` | the bar at the top of each editor split, and the per-split tab lists kept in the window variable `ide_tabs` |
+| `config/nvim/lua/ide/panel.lua` | the console panel; it closes the tree while placing itself, because Neovim can only put a window along the whole bottom, and reopening the tree puts it back at full height |
+| `config/nvim/lua/ide/init.lua` | the start-up layout, only for `nvim` and `nvim <dir>`, never for `nvim <file>` (`git commit`, `kubectl edit`) |
+| `config/nvim/lua/lsp.lua` | the four servers, built-in completion, problem display, inlay hints, format on save, and manifest detection |
+| `config/nvim/lsp/*.lua` | per-server settings merged over nvim-lspconfig's |
+| `config/nvim/nvim-pack-lock.json` | plugin versions, written by `vim.pack` and tracked so a fresh machine installs the same ones |
+| `home/.zshrc` | `EDITOR=nvim`, and `ide`, which is `nvim .` |
 
-LazyVim's own files are the upstream `LazyVim/starter`, copied without its
-git history, with small additions listed in README.md under "Editing". Keep
-them small: the point of this setup is a stock LazyVim, after a
-hand-assembled one became unmaintainable. `lazy-lock.json` and
-`lazyvim.json` are written by nvim itself and are tracked, so a fresh
-machine installs the same plugin versions.
+nvim-tree's `api.tree.open()` always moves focus into the tree; there is no
+option against it. `panel.open_tree()` wraps it and moves focus back. noice
+leaves a headless nvim waiting at a prompt (mode `r?`), which makes headless
+checks of the layout misleading; run nvim in a pseudo-terminal instead.
 
-The arrow-key maps in `lua/config/keymaps.lua` are one of four layers of a
-desktop-wide scheme — Super+arrows for sway, Alt+arrows for zellij,
-Ctrl+arrows for nvim splits, Shift+←/→ for nvim's open files — chosen because
-h/j/k/l are not a row on Dvorak. A new binding on a modifier+arrow in any of
-those tools collides with another layer; check all four. Ctrl+Shift+arrows
-belong to kitty.
+The language servers are installed outside the repository, each by its own
+toolchain: `rust-analyzer` by rustup, `gopls` by `go install`, `csharp-ls` by
+`dotnet tool install -g`, `yaml-language-server` by `npm install -g` (npm's
+prefix is `~/.local`). A missing server is not an error: the file simply opens
+with highlighting and no checking.
 
-The Kubernetes schema is the trap here. The `lang.yaml` extra feeds
-yaml-language-server the SchemaStore catalogue, which matches by *filename*,
-and a manifest's filename says nothing: yamlls attaches to `radarr.yml` and
-reports nothing at all, which reads as "the manifest is fine". `yaml.lua`
-therefore maps the `kubernetes` schema onto files under any
-`KubernetesProjects` directory. Do not widen that to every `*.yaml`: it would
-validate docker-compose and CI files against the Kubernetes schema and flag
-every field in them. A manifest elsewhere opts in with a first-line modeline,
-`# yaml-language-server: $schema=kubernetes`.
+There is no colour scheme, finder, debugger or test runner yet. The previous
+LazyVim configuration, including the Junketsu colour scheme, was moved aside
+as `~/.config/nvim.bak-20261218`, with matching `.bak-20261218` copies of
+`~/.local/share/nvim`, `~/.local/state/nvim` and `~/.cache/nvim`.
+
+The arrow-key maps in `lua/keymaps.lua` are layers of a desktop-wide scheme —
+Super+arrows for sway, Ctrl+arrows for the IDE's tiles (also from inside the
+panel's terminal, through a terminal-mode copy of the mapping), Shift+←/→
+for the current split's tabs — chosen because h/j/k/l are not a row on
+Dvorak. A new binding on a modifier+arrow collides with another layer; check
+them all. Ctrl+Shift+arrows belong to kitty. Alt+arrows are free since zellij
+left.
+
+The Kubernetes schema is the trap here. yaml-language-server picks schemas
+by *filename* or folder, and a manifest's says nothing: yamlls attaches to
+`radarr.yml` and reports nothing at all, which reads as "the manifest is
+fine". Manifests live inside whichever project they belong to, so
+`lua/lsp.lua` reads every YAML file as it opens and saves, and tells yamlls
+to apply the `kubernetes` schema to the ones with an `apiVersion:` and a
+`kind:` line. An earlier version mapped the schema onto a `KubernetesProjects`
+folder, which had since been renamed, so it silently checked nothing. Do not
+map the schema onto every `*.yaml` either: docker-compose and CI files would
+be checked against Kubernetes and every field flagged.
 
 To check it, open a manifest with a misspelt field headless and print the
 diagnostics after the server has had time to start:
@@ -190,13 +213,13 @@ diagnostics after the server has had time to start:
     nvim --headless deploy.yml "+lua vim.defer_fn(function() \
       print(#vim.diagnostic.get(0)) vim.cmd('qa!') end, 15000)"
 
-`replica: 1` under a `KubernetesProjects` directory gives 1
-("Property replica is not allowed."); the same file elsewhere gives 0.
+A Deployment with `replica: 1` gives a non-zero count anywhere on disk; a
+Helm template (under `templates/` with a `Chart.yaml` above it) gives 0.
 
-The previous, hand-assembled nvim setup was moved aside on 2026-12-12 as
+An older, hand-assembled nvim setup was moved aside on 2026-12-12 as
 `~/.config/nvim.bak-20261212`, with the matching `.bak-20261212` copies of
-`~/.local/share/nvim`, `~/.local/state/nvim` and `~/.cache/nvim`. They are
-outside the repository and nothing reads them.
+the data, state and cache folders. Both sets of backups are outside the
+repository and nothing reads them.
 
 ### broot is standalone now
 
@@ -297,7 +320,7 @@ Run the relevant check before claiming a change works. All are cheap.
 | zsh config | `timeout 20 zsh -i -c 'echo ok'` |
 | waybar config | `.jsonc` allows comments, so use waybar itself, not `jq` |
 | GTK palette | ask GTK what it *paints*, not what it defines — see below |
-| nvim config | `nvim --headless "+Lazy! sync" +qa` exits 0; for the yaml schema, the headless diagnostics check under "nvim owns editing" above |
+| nvim config | `nvim --headless +qa` prints nothing and exits 0; per language, open a file with a deliberate error headless and print `#vim.diagnostic.get(0)` and `vim.lsp.get_clients({bufnr=0})`, as under "nvim owns editing" above |
 | zellij config | `zellij setup --check` — prints `[CONFIG FILE]: Well defined.` when the KDL parses |
 | zellij layout | no validator; `zellij --layout <name>` in a throwaway session is the test |
 | symlink integrity | `./install.sh` — reports `ok` for all 15 and changes nothing |
@@ -335,7 +358,7 @@ The user's desktop is live. These reload without restarting the session:
 | mako | `makoctl reload` |
 | kitty | new windows pick it up; Ctrl+Shift+F5 reloads an open one |
 | helix | `:config-reload` in the running instance; it reads its config once at startup, so a theme or keybinding change is invisible until then |
-| nvim | `:Lazy reload <plugin>` for one plugin; option and keymap changes need nvim restarted |
+| nvim | restart nvim; `:lua vim.pack.update()` fetches newer plugin versions |
 | zellij | config is read at session start; a running session keeps what it had, and a layout only applies to a session started with it |
 | btop, rofi, cava | restart the application |
 | GTK | restart the application; there is no live reload, and a running application keeps the palette it started with |
