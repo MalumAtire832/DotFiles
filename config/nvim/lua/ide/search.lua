@@ -28,6 +28,25 @@ local function title(index)
   return table.concat(parts, "   ")
 end
 
+-- A buffer whose language server can answer "which symbols does the project
+-- have": the current file's if it has one, otherwise any file a server is
+-- attached to. The current file is often one without a server (a README, a
+-- JSON file), while the project's code server runs for another file.
+local function symbol_buffer()
+  local method = "workspace/symbol"
+  local current = vim.api.nvim_get_current_buf()
+  if #vim.lsp.get_clients({ bufnr = current, method = method }) > 0 then
+    return current
+  end
+  for _, client in ipairs(vim.lsp.get_clients({ method = method })) do
+    for buf in pairs(client.attached_buffers) do
+      return buf
+    end
+  end
+end
+
+local NO_SYMBOLS = "Symbols: no language server is running yet. Open a code file of the project first."
+
 function M.open(index, text)
   index = index or 1
   local builtin = require("telescope.builtin")
@@ -36,9 +55,16 @@ function M.open(index, text)
 
   local function switch(step)
     return function(prompt_buf)
+      local target = (index - 1 + step) % #TABS + 1
+      -- Without a server the Symbols tab cannot open; stay on this tab rather
+      -- than close the popup, which looked like being dropped in the editor.
+      if TABS[target] == "Symbols" and not symbol_buffer() then
+        vim.notify(NO_SYMBOLS, vim.log.levels.WARN)
+        return
+      end
       local typed = state.get_current_line()
       actions.close(prompt_buf)
-      M.open((index - 1 + step) % #TABS + 1, typed)
+      M.open(target, typed)
     end
   end
 
@@ -62,12 +88,12 @@ function M.open(index, text)
     opts.additional_args = RG_HIDDEN
     builtin.live_grep(opts)
   else
-    -- The language server answers for the project of the file being edited,
-    -- so this needs one open: in an empty editor there is no server to ask.
-    if #vim.lsp.get_clients({ bufnr = 0, method = "workspace/symbol" }) == 0 then
-      vim.notify("Symbols: open a file of the project first, so its language server can answer", vim.log.levels.WARN)
+    local buf = symbol_buffer()
+    if not buf then
+      vim.notify(NO_SYMBOLS, vim.log.levels.WARN)
       return
     end
+    opts.bufnr = buf
     builtin.lsp_dynamic_workspace_symbols(opts)
   end
 end
