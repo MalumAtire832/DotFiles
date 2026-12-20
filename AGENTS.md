@@ -119,7 +119,7 @@ single source of truth, because none of these tools can share one:
 | rofi | `config/rofi/colors.rasi` |
 | btop | `config/btop/themes/oxocarbon.theme` |
 | helix | `config/helix/themes/oxocarbon.toml` |
-| nvim | none yet: Neovim's default colour scheme, until one is written |
+| nvim | `config/nvim/colors/killlakill.lua`, a standalone colour scheme (no oxocarbon plugin) that also holds every colour of the IDE pieces and plugins; the editor's background is transparent |
 | cava | `config/cava/config` |
 | mako | `config/mako/config` |
 | zellij | `config/zellij/config.kdl`, in a `themes` block rather than its own file |
@@ -200,7 +200,7 @@ toolchain: `rust-analyzer` by rustup, `gopls` by `go install`, `csharp-ls` by
 prefix is `~/.local`). A missing server is not an error: the file simply opens
 with highlighting and no checking.
 
-There is no colour scheme, debugger or test runner yet. The previous
+There is no debugger or test runner yet. The previous
 LazyVim configuration, including the Junketsu colour scheme, was moved aside
 as `~/.config/nvim.bak-20261218`, with matching `.bak-20261218` copies of
 `~/.local/share/nvim`, `~/.local/state/nvim` and `~/.cache/nvim`.

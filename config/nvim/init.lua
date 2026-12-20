@@ -61,6 +61,10 @@ vim.opt.statusline = "%#WinSeparator#%{repeat('─', winwidth(0))}"
 -- No ~ markers after the end of a file, which also lined the tree's edge.
 vim.opt.fillchars:append({ eob = " " })
 
+-- Every colour, in one file: colors/killlakill.lua. Loaded before the
+-- plugins, because some of them copy colours when they start.
+vim.cmd.colorscheme("killlakill")
+
 require("plugins")
 require("ide").setup()
 require("lsp")

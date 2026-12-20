@@ -11,7 +11,7 @@
 # name left in a corner, passes every such check. Look at the pictures.
 #
 # Usage:
-#   screenshot.sh [-o OUT_DIR] [-f FONT_SIZE] [-s WIDTHxHEIGHT] SCENARIO.lua PROJECT_DIR [NVIM_ARGS...]
+#   screenshot.sh [-o OUT_DIR] [-f FONT_SIZE] [-s WIDTHxHEIGHT] [-b BACKGROUND] SCENARIO.lua PROJECT_DIR [NVIM_ARGS...]
 #
 #   SCENARIO.lua  Lua run inside nvim; see tools/scenarios/ for examples. It
 #                 gets pause(ms), press(keys) and shot(name) from shot.lua.
@@ -21,6 +21,10 @@
 #                 at the end. Never point this inside the repository.
 #   -f            kitty font size; default 16.
 #   -s            output size; default 3840x2160, the TV the layout is for.
+#   -b            what sits behind kitty: an image path or a colour such as
+#                 "#ff0000"; default black. kitty is slightly see-through and
+#                 nvim's background is transparent, so a wallpaper here shows
+#                 the screen as it really looks.
 #
 # Needs sway, kitty and grim.
 #
@@ -32,11 +36,13 @@ set -eu
 out=""
 font=16
 size=3840x2160
-while getopts "o:f:s:" opt; do
+background="#000000"
+while getopts "o:f:s:b:" opt; do
     case $opt in
         o) out=$OPTARG ;;
         f) font=$OPTARG ;;
         s) size=$OPTARG ;;
+        b) background=$OPTARG ;;
         *) sed -n '2,/^set -eu/p' "$0" | sed 's/^# \{0,1\}//'; exit 2 ;;
     esac
 done
@@ -59,8 +65,12 @@ out=$(realpath "$out")
 rm -f "$out"/*.request "$out"/done "$out"/error.txt
 
 work=$(mktemp -d -t nvim-screenshot-session.XXXXXX)
+case $background in
+    \#*) backdrop="$background solid_color" ;;
+    *) backdrop="$(realpath "$background") fill" ;;
+esac
 cat >"$work/sway.conf" <<EOF
-output HEADLESS-1 resolution $size position 0 0
+output HEADLESS-1 resolution $size position 0 0 bg $backdrop
 default_border none
 EOF
 

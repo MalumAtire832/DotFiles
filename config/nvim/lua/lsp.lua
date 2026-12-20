@@ -29,23 +29,10 @@ vim.diagnostic.config({
   float = { border = "rounded", source = true },
 })
 
-local function diagnostic_colours()
-  local colours = {
-    Error = "#ff7066",
-    Warn = "#edb944",
-    Info = "#a3a3a3",
-    Hint = "#a3a3a3",
-  }
-  for severity, colour in pairs(colours) do
-    vim.api.nvim_set_hl(0, "Diagnostic" .. severity, { fg = colour })
-    vim.api.nvim_set_hl(0, "DiagnosticUnderline" .. severity, { undercurl = true, sp = colour })
-  end
-end
-diagnostic_colours()
-vim.api.nvim_create_autocmd("ColorScheme", { callback = diagnostic_colours })
-
--- The bubble copies the colours above when it starts, so it is set up only
--- after them; set up earlier, hints came out in Neovim's default blue.
+-- The problem colours (red error, amber warning, grey hint and info) are in
+-- colors/killlakill.lua. The bubble copies them when it starts, which is why
+-- the colour scheme is loaded first, in init.lua; loaded later, hints came
+-- out in Neovim's default blue.
 require("tiny-inline-diagnostic").setup({
   preset = "modern",
 })

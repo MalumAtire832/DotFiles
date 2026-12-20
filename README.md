@@ -60,7 +60,7 @@ The Kill la Kill palette is defined once per tool in a dedicated palette file:
 | rofi | `config/rofi/colors.rasi` |
 | btop | `config/btop/themes/oxocarbon.theme` |
 | helix | `config/helix/themes/oxocarbon.toml` |
-| nvim | none yet: Neovim's default colour scheme |
+| nvim | `config/nvim/colors/killlakill.lua` |
 | cava | `config/cava/config` |
 | mako | `config/mako/config` |
 | GTK 3 | `config/gtk-3.0/oxocarbon.css` |
@@ -317,8 +317,14 @@ Ctrl+I for now.
 
 Plugins and parsers install themselves on first start; Telescope's
 fzf-native matcher is compiled with `make` the first time, which needs `gcc`.
-lazygit is installed separately. There is no colour scheme, debugger or test
-runner yet.
+lazygit is installed separately. There is no debugger or test runner yet.
+
+The colours are the desktop's Kill la Kill palette, in nvim's own colour file
+`colors/killlakill.lua`, with the code coloured as the previous setup's
+"Junketsu" did: keywords violet, functions cyan, types light blue, fields
+blue, strings green, numbers gold. The editor, tree and panel have no
+background of their own, so kitty's see-through one shows the wallpaper;
+popups keep a solid, darker one behind an orange frame.
 
 zellij is no longer used for the IDE; `config/zellij` and its layouts remain
 until they are removed.
@@ -367,17 +373,16 @@ other sizes without changing Sway.
   ever removed, GTK 2 applications drop back to Raleigh.
 - nvim: the remaining design topics are debugging, tests and the panel's
   Output, Tests and Debug tabs (filling the Space d and Space t groups), then
-  styling: a colour scheme, and file-type icons in the tree (folders, Rust,
-  C#, YAML, …), which the search popup and Space menu could share. The
-  popups noice draws (the `:` command box, Ctrl+S's "Save as") still have
-  white borders, unlike the orange-framed Space menu and search popup. Keys for
-  back and forward through where you have been are parked; Neovim's Ctrl+O
-  and Ctrl+I work meanwhile.
+  file-type icons in the tree (folders, Rust, C#, YAML, …), which the search
+  popup and Space menu could share. Keys for back and forward through where
+  you have been are parked; Neovim's Ctrl+O and Ctrl+I work meanwhile.
 - nvim, Rust (noticed, not required): one mistake can fill a six-line problem
   bubble. rust-analyzer reports an error itself and the compiler check that
   runs on save reports it again ("expected u16, found &'static str" plus
   "mismatched types"), the split bar counts it twice (E2), and the related
-  notes ("↳ expected due to this") are listed too. Possible fix: drop
+  notes ("↳ expected due to this") are listed too. On the transparent
+  background the bubble also covers the code on the lines below it. Possible
+  fix: drop
   rust-analyzer's own copy of errors the compiler also reports, and leave the
   related notes out of the bubble.
 - nvim, C#: renaming a class whose file carries its name (`ItemStore` in

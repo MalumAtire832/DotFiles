@@ -31,23 +31,8 @@ local MODES = {
 local MODE_WIDTH = 10
 local BAR = "%!v:lua.require'ide.bar'.render()"
 
-local function highlights()
-  local set = vim.api.nvim_set_hl
-  set(0, "IdeModeNormal", { fg = "#171717", bg = "#ff9052", bold = true })
-  set(0, "IdeModeInsert", { fg = "#171717", bg = "#9bd978", bold = true })
-  set(0, "IdeModeVisual", { fg = "#171717", bg = "#c09cff", bold = true })
-  set(0, "IdeModeReplace", { fg = "#171717", bg = "#ff7066", bold = true })
-  set(0, "IdeModeCommand", { fg = "#171717", bg = "#f6d552", bold = true })
-  set(0, "IdeModeTerminal", { fg = "#171717", bg = "#60e3df", bold = true })
-  set(0, "WinBar", { fg = "#e6e6e6", bg = "#2b2b2b" })
-  set(0, "WinBarNC", { fg = "#8f8f8f", bg = "#1f1f1f" })
-  set(0, "IdeTab", { fg = "#b7b7b7", bg = "#2b2b2b" })
-  set(0, "IdeTabActive", { fg = "#fafafa", bg = "#212121", bold = true })
-  set(0, "IdeTabNC", { fg = "#8f8f8f", bg = "#1f1f1f" })
-  set(0, "IdeTabActiveNC", { fg = "#b7b7b7", bg = "#262626" })
-  set(0, "IdeError", { fg = "#ff7066", bg = "#2b2b2b" })
-  set(0, "IdeWarn", { fg = "#edb944", bg = "#2b2b2b" })
-end
+-- The colours of the groups used here (IdeMode*, IdeTab*, WinBar, …) are in
+-- colors/killlakill.lua, with every other colour.
 
 --- An editor split: a normal window showing a file, not the tree, the panel
 --- or a popup.
@@ -181,9 +166,7 @@ function M.render()
 end
 
 function M.setup()
-  highlights()
   local group = vim.api.nvim_create_augroup("IdeBar", {})
-  vim.api.nvim_create_autocmd("ColorScheme", { group = group, callback = highlights })
 
   -- Only editor splits get the bar; the tree and the panel set their own.
   vim.api.nvim_create_autocmd({ "BufWinEnter", "FileType" }, {

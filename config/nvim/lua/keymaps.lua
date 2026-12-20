@@ -152,15 +152,8 @@ which_key.setup({
   -- back from Neovim, which does not keep the order they are defined in.)
   sort = { "order", "group" },
 })
-local function which_key_colours()
-  vim.api.nvim_set_hl(0, "WhichKeyBorder", { fg = "#ff9052" })
-  vim.api.nvim_set_hl(0, "WhichKeyTitle", { fg = "#b7b7b7" })
-  vim.api.nvim_set_hl(0, "WhichKey", { fg = "#f6d552", bold = true })
-  vim.api.nvim_set_hl(0, "WhichKeyGroup", { fg = "#79baff" })
-  vim.api.nvim_set_hl(0, "WhichKeyDesc", { fg = "#e6e6e6" })
-end
-which_key_colours()
-vim.api.nvim_create_autocmd("ColorScheme", { callback = which_key_colours })
+-- The menu's colours (orange frame, gold keys, blue groups) are in
+-- colors/killlakill.lua.
 which_key.add({
   { "<leader>w", group = "Window ▸" },
   { "<leader>c", group = "Code ▸" },
