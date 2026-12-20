@@ -183,7 +183,16 @@ deliberate departure.
 nvim-tree's `api.tree.open()` always moves focus into the tree; there is no
 option against it. `panel.open_tree()` wraps it and moves focus back. noice
 leaves a headless nvim waiting at a prompt (mode `r?`), which makes headless
-checks of the layout misleading; run nvim in a pseudo-terminal instead.
+checks of the layout misleading.
+
+Anything visual is checked by looking at it. `config/nvim/tools/screenshot.sh`
+runs nvim in the real kitty inside a throwaway headless sway session, at the
+TV's 3840x2160, drives it with a scenario script (`tools/scenarios/`) and
+saves PNGs outside the repository. Inspecting windows and buffers from inside
+nvim is not a substitute: which-key's default strip along the bottom, a
+status line between stacked windows and `nvim .` losing its editor all passed
+such checks and were only caught in screenshots. Neovim loads nothing from
+`tools/`, so it can live in the config directory.
 
 The language servers are installed outside the repository, each by its own
 toolchain: `rust-analyzer` by rustup, `gopls` by `go install`, `csharp-ls` by
@@ -328,7 +337,8 @@ Run the relevant check before claiming a change works. All are cheap.
 | zsh config | `timeout 20 zsh -i -c 'echo ok'` |
 | waybar config | `.jsonc` allows comments, so use waybar itself, not `jq` |
 | GTK palette | ask GTK what it *paints*, not what it defines — see below |
-| nvim config | `nvim --headless +qa` prints nothing and exits 0; per language, open a file with a deliberate error headless and print `#vim.diagnostic.get(0)` and `vim.lsp.get_clients({bufnr=0})`, as under "nvim owns editing" above |
+| nvim config | `nvim --headless +qa` prints nothing and exits 0; per language, open a file with a deliberate error headless and print `#vim.diagnostic.get(0)` and `vim.lsp.get_clients({bufnr=0})`, as under "nvim is the IDE" above |
+| nvim, anything visible | `config/nvim/tools/screenshot.sh SCENARIO.lua PROJECT .`, then look at the PNGs |
 | zellij config | `zellij setup --check` — prints `[CONFIG FILE]: Well defined.` when the KDL parses |
 | zellij layout | no validator; `zellij --layout <name>` in a throwaway session is the test |
 | symlink integrity | `./install.sh` — reports `ok` for all 15 and changes nothing |

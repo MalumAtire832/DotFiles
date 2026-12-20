@@ -1,7 +1,8 @@
--- The console panel under the editor splits, 15% of the screen's height.
--- For now it holds one tab, a terminal; Output, Tests and Debug join it when
--- those are set up. Ctrl+` hides and shows it; showing it again restores 15%
--- even if it was dragged bigger.
+-- The console panel under the editor splits, a fifth of the screen's height
+-- (HEIGHT below; 15% at first, which proved too small). For now it holds one
+-- tab, a terminal; Output, Tests and Debug join it when those are set up.
+-- Ctrl+` hides and shows it; showing it again restores that height even if
+-- it was dragged bigger.
 --
 -- It sits under the editors only, not under the tree, so that the tree runs
 -- the full height on the left. Neovim can only put a window along the whole
@@ -21,8 +22,11 @@ function M.open_tree()
   end
 end
 
+-- The panel's share of the screen's height.
+local HEIGHT = 0.20
+
 local function height()
-  return math.max(5, math.floor(vim.o.lines * 0.15))
+  return math.max(5, math.floor(vim.o.lines * HEIGHT))
 end
 
 local function valid_win()

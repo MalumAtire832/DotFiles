@@ -228,7 +228,7 @@ bringing more than was asked for.
   edited.
 - Each editor split has a bar at its top: the mode (focused split only), the
   split's own tabs, and its status. There is no bar along the bottom.
-- The console panel sits under the editors at 15% of the height, with a
+- The console panel sits under the editors at 20% of the height, with a
   terminal. Ctrl+` hides and shows it.
 - The `:` and `/` command line and messages appear as popups, through noice.
 - Ctrl+T opens one search popup with three tabs, as Visual Studio's Ctrl+T
@@ -251,6 +251,7 @@ editor without the tree or panel.
 | `lua/lsp.lua` | the servers; completion; how problems show; inlay hints; format on save; recognising Kubernetes manifests |
 | `lua/keymaps.lua` | the keys below, Tab to accept a completion |
 | `lsp/yamlls.lua`, `lsp/gopls.lua` | per-server settings |
+| `tools/screenshot.sh` | screenshots of the setup as it really renders, in kitty inside a hidden sway session; `tools/scenarios/` holds the scripts that drive it. Not loaded by nvim |
 
 Four languages are supported, each by its own server, installed outside
 this repository:
