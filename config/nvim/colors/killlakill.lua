@@ -5,7 +5,8 @@
 -- nvim's copy of them in lua/palette.lua. Every colour nvim shows is set
 -- here, our own IDE pieces and the plugins' groups included, so that a colour
 -- is changed in one place. Other files name these groups and never a hex
--- code. The file-type icons keep their own colours, except C#'s (plugins.lua).
+-- code. The file-type icons keep their own colours, except a few too dark to
+-- read (C#, .NET, YAML), brightened in lua/plugins.lua.
 --
 -- The background is transparent: the editor, the tree and the panel have none
 -- of their own, so kitty's (95% opaque) shows through. Popups keep a solid,

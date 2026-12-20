@@ -60,13 +60,22 @@ vim.api.nvim_create_autocmd("FileType", {
   end,
 })
 
--- The icons keep their usual colour per language, except C#'s: its dark olive
--- was hard to read on this background, so it takes the palette's green. The
--- glyph itself stays as the icon set has it.
+-- The icons keep their usual colour per language, except a few whose dark
+-- shade was hard to read on this background; those take the palette's
+-- brighter version of the same hue. The glyphs stay as the icon set has them.
 local devicons = require("nvim-web-devicons")
+local palette = require("palette")
 devicons.setup()
-local cs_icon = devicons.get_icon("x.cs", "cs")
-devicons.set_icon({ cs = { icon = cs_icon, color = require("palette").green, name = "Cs" } })
+local brighter = {
+  cs = palette.green, -- C#, dark olive
+  csproj = palette.purple, -- .NET, dark violet
+  yaml = palette.red, -- dark red
+  yml = palette.red,
+}
+for extension, colour in pairs(brighter) do
+  local icon = devicons.get_icon("x." .. extension, extension)
+  devicons.set_icon({ [extension] = { icon = icon, color = colour, name = extension } })
+end
 
 require("nvim-tree").setup({
   hijack_netrw = true,
