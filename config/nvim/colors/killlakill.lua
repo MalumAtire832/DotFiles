@@ -1,10 +1,11 @@
 -- Kill la Kill: the desktop's palette for nvim, and nvim's palette file.
 --
 -- The same colours as kitty (config/kitty/oxocarbon.conf) and sway
--- (config/sway/oxocarbon.txt); the canonical values are in README.md. Every
--- colour nvim shows is set here, our own IDE pieces and the plugins' groups
--- included, so that a colour is changed in one place. Other files name these
--- groups and never a hex code.
+-- (config/sway/oxocarbon.txt); the canonical values are in README.md, and
+-- nvim's copy of them in lua/palette.lua. Every colour nvim shows is set
+-- here, our own IDE pieces and the plugins' groups included, so that a colour
+-- is changed in one place. Other files name these groups and never a hex
+-- code. The file-type icons keep their own colours, except C#'s (plugins.lua).
 --
 -- The background is transparent: the editor, the tree and the panel have none
 -- of their own, so kitty's (95% opaque) shows through. Popups keep a solid,
@@ -18,31 +19,9 @@ vim.cmd.highlight("clear")
 vim.g.colors_name = "killlakill"
 vim.o.background = "dark"
 
-local c = {
-  base = "#212121", -- kitty's background
-  mantle = "#171717", -- popups, a step darker than the code
-  surface = "#2b2b2b", -- cursor line, focused bar
-  overlay = "#404040", -- selection, dividers
-  muted = "#a3a3a3", -- comments, line numbers
-  text = "#e6e6e6",
-  bright = "#fafafa",
-  dim = "#b7b7b7", -- secondary text in bars and titles
-  faint = "#8f8f8f", -- text of a split that is not focused
-  bar_nc = "#1f1f1f", -- bar of a split that is not focused
-  tab_nc = "#262626", -- current tab of a split that is not focused
-  blue = "#79baff",
-  lightblue = "#b1d9ff",
-  cyan = "#60e3df",
-  teal = "#40c6bc",
-  green = "#9bd978",
-  yellow = "#edb944", -- amber: warnings
-  gold = "#f6d552", -- numbers, keys in the Space menu
-  orange = "#ff9052",
-  red = "#ff7066",
-  pink = "#ff8bcc",
-  purple = "#c09cff",
-  none = "NONE",
-}
+-- The colour values themselves are in lua/palette.lua; this file decides
+-- what each colour is used for.
+local c = require("palette")
 
 local groups = {
   -- Editor -----------------------------------------------------------------

@@ -246,7 +246,7 @@ editor without the tree or panel.
 | File | What it does |
 |------|--------------|
 | `init.lua` | options, and the language servers' folders on `PATH` |
-| `lua/plugins.lua` | nvim-lspconfig (server defaults), nvim-treesitter (highlighting parsers), nvim-tree (the tree), noice and nui (command-line popup), tiny-inline-diagnostic (problem messages), Telescope with plenary and fzf-native (search), gitsigns (changed-line marks) |
+| `lua/plugins.lua` | nvim-lspconfig (server defaults), nvim-treesitter (highlighting parsers), nvim-tree (the tree) with nvim-web-devicons (file-type icons, also in the search popup), noice and nui (command-line popup), tiny-inline-diagnostic (problem messages), Telescope with plenary and fzf-native (search), gitsigns (changed-line marks) |
 | `lua/ide/` | the layout: `bar.lua` the split bars and per-split tabs, `panel.lua` the console panel, `init.lua` the start-up layout, `search.lua` the three-tab search popup, `lazygit.lua` the lazygit popup |
 | `lua/lsp.lua` | the servers; completion; how problems show; inlay hints; format on save; recognising Kubernetes manifests |
 | `lua/keymaps.lua` | the keys below, Tab to accept a completion |
@@ -372,10 +372,9 @@ other sizes without changing Sway.
   Almost nothing is GTK 2 any more, so it is left alone — but if that theme is
   ever removed, GTK 2 applications drop back to Raleigh.
 - nvim: the remaining design topics are debugging, tests and the panel's
-  Output, Tests and Debug tabs (filling the Space d and Space t groups), then
-  file-type icons in the tree (folders, Rust, C#, YAML, …), which the search
-  popup and Space menu could share. Keys for back and forward through where
-  you have been are parked; Neovim's Ctrl+O and Ctrl+I work meanwhile.
+  Output, Tests and Debug tabs (filling the Space d and Space t groups). Keys
+  for back and forward through where you have been are parked; Neovim's
+  Ctrl+O and Ctrl+I work meanwhile.
 - nvim, Rust (noticed, not required): one mistake can fill a six-line problem
   bubble. rust-analyzer reports an error itself and the compiler check that
   runs on save reports it again ("expected u16, found &'static str" plus

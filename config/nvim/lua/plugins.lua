@@ -11,6 +11,10 @@ vim.pack.add({
   { src = "https://github.com/nvim-treesitter/nvim-treesitter", version = "main" },
   -- The file tree on the left.
   "https://github.com/nvim-tree/nvim-tree.lua",
+  -- File-type icons (Rust, C#, YAML, folders, …) for the tree; Telescope
+  -- picks them up by itself for the search popup's file list. The glyphs
+  -- come from kitty's Nerd Font.
+  "https://github.com/nvim-tree/nvim-web-devicons",
   -- Shows the : and / command line as a box in the middle of the screen and
   -- messages briefly in a corner, instead of on the bottom row. nui.nvim is
   -- the window library it draws with. Neovim 0.12's own `ui2` aims to do the
@@ -56,6 +60,14 @@ vim.api.nvim_create_autocmd("FileType", {
   end,
 })
 
+-- The icons keep their usual colour per language, except C#'s: its dark olive
+-- was hard to read on this background, so it takes the palette's green. The
+-- glyph itself stays as the icon set has it.
+local devicons = require("nvim-web-devicons")
+devicons.setup()
+local cs_icon = devicons.get_icon("x.cs", "cs")
+devicons.set_icon({ cs = { icon = cs_icon, color = require("palette").green, name = "Cs" } })
+
 require("nvim-tree").setup({
   hijack_netrw = true,
   -- `nvim <folder>` is handled by the IDE layout (lua/ide/init.lua), which
@@ -71,8 +83,9 @@ require("nvim-tree").setup({
   renderer = {
     -- The project's folder name as the tree's title, not its full path.
     root_folder_label = ":t",
-    -- File-type icons would need another plugin; folders keep their arrows.
-    icons = { show = { file = false, folder = false } },
+    -- An icon before every file and folder, by type (nvim-web-devicons), next
+    -- to the folders' open/closed arrows.
+    icons = { show = { file = true, folder = true, folder_arrow = true } },
   },
   actions = { open_file = { window_picker = { enable = false } } },
 })
