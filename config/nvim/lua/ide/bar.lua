@@ -186,7 +186,7 @@ function M.setup()
   vim.api.nvim_create_autocmd("ColorScheme", { group = group, callback = highlights })
 
   -- Only editor splits get the bar; the tree and the panel set their own.
-  vim.api.nvim_create_autocmd({ "BufWinEnter", "WinNew", "FileType" }, {
+  vim.api.nvim_create_autocmd({ "BufWinEnter", "FileType" }, {
     group = group,
     callback = function()
       local win = vim.api.nvim_get_current_win()
@@ -199,8 +199,16 @@ function M.setup()
       end
     end,
   })
-  -- A new split starts its own group of tabs with just the file it shows:
-  -- window variables are not copied by :split, so `ide_tabs` starts empty.
+  -- A new split starts with no tabs. Its winbar is copied from the window it
+  -- was split from, but its tabs are not recorded yet: the split keys open an
+  -- empty editor (:vnew, :new), and for a moment while doing so the new
+  -- window shows the old file, which must not become one of its tabs.
+  vim.api.nvim_create_autocmd("WinNew", {
+    group = group,
+    callback = function()
+      vim.w.ide_tabs = {}
+    end,
+  })
   vim.api.nvim_create_autocmd({ "ModeChanged", "DiagnosticChanged" }, {
     group = group,
     callback = function()

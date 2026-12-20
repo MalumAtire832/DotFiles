@@ -14,9 +14,10 @@ Space
  ├ p  Panel
  ├ g  Git (lazygit)
  ├ q  Close tab
- ├ w  Window ▸  h Split beside · v Split below · q Close split · = Equal sizes
+ ├ w  Window ▸  h Split horizontal · v Split vertical · q Close split · = Equal sizes
  ├ c  Code ▸    d Definition · i Implementation · u Usages · r Rename ·
- │              R Refactor / fix… · k Documentation · f Format · h Inlay hints
+ │              R Refactor / fix… · k Documentation · s Signature help ·
+ │              f Format · h Inlay hints
  ├ d  Debug ▸
  └ t  Test ▸
 ```

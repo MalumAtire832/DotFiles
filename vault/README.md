@@ -8,6 +8,7 @@ Decisions in `config/nvim` that knowingly depart from what Neovim, or Vim before
 - [q closes](q-closes.md)
 - [r renames, R refactors](rename-refactor.md)
 - [Ctrl+T searches](ctrl-t-search.md)
+- [Ctrl+S saves](ctrl-s-save.md)
 - [Ctrl+` toggles the panel](ctrl-backtick-panel.md)
 - [Tab accepts a completion](tab-completion.md)
 

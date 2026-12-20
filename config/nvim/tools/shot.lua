@@ -2,7 +2,9 @@
 -- runs it in a coroutine, so it can wait without stopping nvim from drawing.
 --
 --   pause(ms)     wait, while nvim keeps running and redrawing
---   press(keys)   type keys as if pressed, mappings included ("<C-t>", " wh")
+--   press(keys)   type keys inside nvim, mappings included ("<C-t>", " wh")
+--   key(name)     press a real key through kitty ("ctrl+s", "ctrl+grave"),
+--                 which shows whether kitty passes it on to nvim at all
 --   shot(name)    take a screenshot, saved as <name>.png
 local dir = vim.env.SHOT_DIR
 
@@ -16,6 +18,10 @@ end
 
 function _G.press(keys)
   vim.api.nvim_feedkeys(vim.api.nvim_replace_termcodes(keys, true, false, true), "m", false)
+end
+
+function _G.key(name)
+  vim.system({ "kitty", "@", "--to", vim.env.SHOT_KITTY, "send-key", name }):wait()
 end
 
 function _G.shot(name)

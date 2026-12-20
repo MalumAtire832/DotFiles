@@ -5,7 +5,9 @@
 -- Everything else is built in, and so are its keys (Neovim 0.11+):
 --   K       documentation         grn  rename          gra  fix / refactor
 --   grr     find usages           gri  implementation  gO   outline
---   ]d [d   next/previous problem Ctrl+S (insert) signature
+--   ]d [d   next/previous problem
+-- (Neovim's insert-mode Ctrl+S, signature help, is moved to Ctrl+K in
+-- lua/keymaps.lua, since Ctrl+S saves.)
 --   Ctrl+]  go to definition
 
 vim.lsp.enable({

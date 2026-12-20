@@ -44,6 +44,9 @@ function M.open(index, text)
 
   local opts = {
     prompt_title = title(index),
+    -- Telescope titles the Files preview "Grep Preview", left over from its
+    -- grep picker.
+    preview_title = "Preview",
     default_text = text,
     attach_mappings = function(_, map)
       map({ "i", "n" }, "<Tab>", switch(1))
@@ -69,6 +72,33 @@ function M.open(index, text)
   end
 end
 
+-- Telescope draws three windows, the search line, the results and the
+-- preview, each with its own box, on the editor's own background, which
+-- made the popup hard to tell from the code behind it. These border pieces
+-- join the three boxes into one frame with dividers, and the colours below
+-- give it the Space menu's look: an orange frame on a darker background.
+-- Order per window: top, right, bottom, left, then the corners top-left,
+-- top-right, bottom-right, bottom-left.
+local BORDERS = {
+  prompt = { "─", "│", "─", "│", "╭", "┬", "┤", "├" },
+  results = { " ", "│", "─", "│", "│", "│", "┴", "╰" },
+  preview = { "─", "│", "─", " ", "─", "╮", "╯", "─" },
+}
+
+local function colours()
+  local float = vim.api.nvim_get_hl(0, { name = "NormalFloat", link = false })
+  local bg = float.bg
+  for _, name in ipairs({ "TelescopeNormal", "TelescopePromptNormal", "TelescopeResultsNormal", "TelescopePreviewNormal" }) do
+    vim.api.nvim_set_hl(0, name, { link = "NormalFloat" })
+  end
+  for _, name in ipairs({ "TelescopeBorder", "TelescopePromptBorder", "TelescopeResultsBorder", "TelescopePreviewBorder" }) do
+    vim.api.nvim_set_hl(0, name, { fg = "#ff9052", bg = bg })
+  end
+  for _, name in ipairs({ "TelescopeTitle", "TelescopePromptTitle", "TelescopeResultsTitle", "TelescopePreviewTitle" }) do
+    vim.api.nvim_set_hl(0, name, { fg = "#b7b7b7", bg = bg })
+  end
+end
+
 function M.setup()
   local telescope = require("telescope")
   telescope.setup({
@@ -76,9 +106,14 @@ function M.setup()
       -- The popup is centred; results above the search line read top-down.
       sorting_strategy = "ascending",
       layout_config = { prompt_position = "top", width = 0.8, height = 0.8 },
+      borderchars = BORDERS,
+      -- The results box needs no title of its own inside the shared frame.
+      results_title = false,
     },
   })
   telescope.load_extension("fzf")
+  colours()
+  vim.api.nvim_create_autocmd("ColorScheme", { callback = colours })
 end
 
 return M

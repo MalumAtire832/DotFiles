@@ -86,8 +86,13 @@ for _ in $(seq 100); do
 done
 [ -n "$display" ] || { echo "the headless sway session did not start" >&2; cat "$work/sway.log" >&2; exit 1; }
 
+# kitty listens on a private socket so the scenario's key() can send real
+# key presses through it, which tests what kitty passes on to nvim; press()
+# injects keys inside nvim and cannot show that.
 WAYLAND_DISPLAY=$display SHOT_DIR=$out SHOT_SCENARIO=$scenario \
-    kitty -o font_size="$font" --directory "$project" \
+    SHOT_KITTY="unix:$work/kitty.sock" \
+    kitty -o font_size="$font" -o allow_remote_control=socket-only \
+    --listen-on "unix:$work/kitty.sock" --directory "$project" \
     nvim "$@" +"luafile $here/shot.lua" >"$work/kitty.log" 2>&1 &
 
 # Answer each screenshot request until the scenario says it is done, for at

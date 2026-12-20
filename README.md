@@ -286,9 +286,10 @@ Space
  ├ p  Panel                (also Ctrl+`)
  ├ g  Git (lazygit)
  ├ q  Close tab            (the last tab closes its split, unless it is the only one)
- ├ w  Window ▸  h Split beside · v Split below · q Close split · = Equal sizes
+ ├ w  Window ▸  h Split horizontal · v Split vertical · q Close split · = Equal sizes
  └ c  Code ▸    d Definition · i Implementation · u Usages · r Rename ·
-                R Refactor / fix… · k Documentation · f Format · h Inlay hints
+                R Refactor / fix… · k Documentation · s Signature help ·
+                f Format · h Inlay hints
 ```
 
 h/j/k/l are not a row on Dvorak, so moving is on the arrow keys, with the
@@ -301,6 +302,9 @@ modifier naming the layer, as on the rest of the desktop:
 | Shift+←/→ | the current split's tabs |
 
 Ctrl+Shift+arrows are kitty's, for its own tabs. Tab accepts a completion.
+Ctrl+S saves, in normal and insert mode; a file without a name asks for one
+first. Ctrl+K in insert mode shows the parameters of the function being
+called.
 Neovim's own keys (`gd`, `grn`, `K`, `]d` and the rest) keep working
 underneath; the menu makes them unnecessary.
 
@@ -364,7 +368,9 @@ other sizes without changing Sway.
 - nvim: the remaining design topics are debugging, tests and the panel's
   Output, Tests and Debug tabs (filling the Space d and Space t groups), then
   styling: a colour scheme, and file-type icons in the tree (folders, Rust,
-  C#, YAML, …), which the search popup and Space menu could share. Keys for
+  C#, YAML, …), which the search popup and Space menu could share. The
+  popups noice draws (the `:` command box, Ctrl+S's "Save as") still have
+  white borders, unlike the orange-framed Space menu and search popup. Keys for
   back and forward through where you have been are parked; Neovim's Ctrl+O
   and Ctrl+I work meanwhile.
 - nvim, Rust (noticed, not required): one mistake can fill a six-line problem

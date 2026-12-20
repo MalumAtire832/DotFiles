@@ -5,6 +5,8 @@
 -- Direct keys:
 --   Ctrl+T              search popup: Files, Text, Symbols   (vault/ctrl-t-search.md)
 --   Ctrl+`              console panel on/off                 (vault/ctrl-backtick-panel.md)
+--   Ctrl+S              save; asks for a name if it has none (vault/ctrl-s-save.md)
+--   Ctrl+K (insert)     signature help, moved from Ctrl+S
 --   Ctrl+arrows         move between tree, splits and panel  (vault/arrow-keys.md)
 --   Shift+Left/Right    previous/next tab of this split
 --   Tab                 accept a completion                  (vault/tab-completion.md)
@@ -40,6 +42,34 @@ map({ "n", "i", "t" }, "<C-`>", panel.toggle, { desc = "Panel" })
 map("n", "<S-Left>", function() bar.cycle(-1) end, { desc = "Previous tab" })
 map("n", "<S-Right>", function() bar.cycle(1) end, { desc = "Next tab" })
 
+-- Ctrl+S saves, in normal and insert mode alike, as in Rider and VS Code
+-- (vault/ctrl-s-save.md). A file with no name yet, such as one typed into
+-- a new empty split, asks for one first, starting from the project folder;
+-- folders in the name that do not exist yet are created.
+local function save()
+  if vim.api.nvim_buf_get_name(0) ~= "" then
+    vim.cmd.write()
+    return
+  end
+  vim.ui.input({ prompt = "Save as: ", default = vim.fn.getcwd() .. "/", completion = "file" }, function(name)
+    if not name or name == "" or name:match("/$") then
+      return
+    end
+    vim.fn.mkdir(vim.fn.fnamemodify(name, ":h"), "p")
+    vim.cmd.write(vim.fn.fnameescape(name))
+    -- Naming a file is not switching to one, which is what the tree follows,
+    -- so show it the new file explicitly.
+    pcall(require("nvim-tree.api").tree.find_file, { buf = vim.api.nvim_get_current_buf(), open = false, focus = false })
+  end)
+end
+map({ "n", "i", "x" }, "<C-s>", save, { desc = "Save" })
+
+-- Ctrl+S in insert mode was Neovim's key for signature help (the
+-- parameters of the function being called); that moves to Ctrl+K, where
+-- Rider and VS Code have parameter info. Ctrl+K's own insert-mode use,
+-- typing special characters, is covered by the Compose key.
+map("i", "<C-k>", vim.lsp.buf.signature_help, { desc = "Signature help" })
+
 -- Tab accepts a completion, the first one if none is picked yet; Enter stays
 -- a newline. Without the menu open, Tab is Tab. Ctrl+Y keeps working.
 map("i", "<Tab>", function()
@@ -63,8 +93,12 @@ map("n", "<leader>q", bar.close, { desc = "Close tab" })
 -- Window: h and v as in sway, where Super+h lays windows out side by side
 -- and Super+v one below the other; q closes, as Super+Shift+q does
 -- (vault/split-keys.md, vault/q-closes.md).
-map("n", "<leader>wh", "<cmd>vsplit<cr>", { desc = "Split beside" })
-map("n", "<leader>wv", "<cmd>split<cr>", { desc = "Split below" })
+-- Named as sway names them: a horizontal split lays windows out side by
+-- side, a vertical split one above the other. Both open an empty editor
+-- (:vnew, :new) rather than Vim's :vsplit/:split, which show the current
+-- file a second time; the next file opened lands in the new split.
+map("n", "<leader>wh", "<cmd>vnew<cr>", { desc = "Split horizontal" })
+map("n", "<leader>wv", "<cmd>new<cr>", { desc = "Split vertical" })
 map("n", "<leader>wq", "<cmd>close<cr>", { desc = "Close split" })
 map("n", "<leader>w=", "<C-w>=", { desc = "Equal sizes" })
 
@@ -76,6 +110,7 @@ map("n", "<leader>cu", vim.lsp.buf.references, { desc = "Find usages" })
 map("n", "<leader>cr", vim.lsp.buf.rename, { desc = "Rename everywhere" })
 map({ "n", "x" }, "<leader>cR", vim.lsp.buf.code_action, { desc = "Refactor / fix…" })
 map("n", "<leader>ck", vim.lsp.buf.hover, { desc = "Documentation" })
+map("n", "<leader>cs", vim.lsp.buf.signature_help, { desc = "Signature help" })
 map("n", "<leader>cf", function()
   vim.lsp.buf.format({ timeout_ms = 2000 })
 end, { desc = "Format file" })
