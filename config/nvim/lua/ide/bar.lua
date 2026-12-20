@@ -1,7 +1,7 @@
 -- The bar at the top of every editor split, in place of a status line along
 -- the bottom of the screen:
 --
---   NORMAL  main.rs  config.rs ●                      E1 W2  rust  14:9
+--   NORMAL  main.rs ×  config.rs ● ×                  E1 W2  rust  14:9
 --   └ mode  └ this split's own tabs                   └ this split's status
 --
 -- The mode box only appears in the focused split and is a fixed 10 columns,
@@ -80,25 +80,29 @@ function M.cycle(step)
   vim.api.nvim_win_set_buf(win, tabs[(i - 1 + step) % #tabs + 1])
 end
 
---- Close the current tab of the current split. The file itself is closed too
---- once no split has a tab for it; a file with unsaved changes is kept open.
-function M.close()
-  local win = vim.api.nvim_get_current_win()
-  local buf = vim.api.nvim_win_get_buf(win)
+--- Close a tab: by default the current split's current one, or `buf` in the
+--- split `win` (the × on a tab, which may be in any split and need not be
+--- the tab shown). The file itself is closed too once no split has a tab for
+--- it; a file with unsaved changes is kept open.
+function M.close(win, buf)
+  win = win or vim.api.nvim_get_current_win()
+  buf = buf or vim.api.nvim_win_get_buf(win)
   if vim.bo[buf].modified then
-    vim.notify("Unsaved changes: save first (:w), or discard them (:e!)", vim.log.levels.WARN)
+    vim.notify("Unsaved changes: save first (Ctrl+S), or discard them (:e!)", vim.log.levels.WARN)
     return
   end
   local tabs = vim.tbl_filter(function(b) return b ~= buf end, M.tabs(win))
   vim.w[win].ide_tabs = tabs
-  if #tabs > 0 then
-    vim.api.nvim_win_set_buf(win, tabs[#tabs])
-  else
-    local editors = vim.tbl_filter(M.is_editor, vim.api.nvim_tabpage_list_wins(0))
-    if #editors > 1 then
-      vim.api.nvim_win_close(win, false)
+  if vim.api.nvim_win_get_buf(win) == buf then
+    if #tabs > 0 then
+      vim.api.nvim_win_set_buf(win, tabs[#tabs])
     else
-      vim.api.nvim_win_set_buf(win, vim.api.nvim_create_buf(true, false))
+      local editors = vim.tbl_filter(M.is_editor, vim.api.nvim_tabpage_list_wins(0))
+      if #editors > 1 then
+        vim.api.nvim_win_close(win, false)
+      else
+        vim.api.nvim_win_set_buf(win, vim.api.nvim_create_buf(true, false))
+      end
     end
   end
   for _, other in ipairs(vim.api.nvim_list_wins()) do
@@ -107,6 +111,33 @@ function M.close()
     end
   end
   vim.api.nvim_buf_delete(buf, {})
+end
+
+-- Clicking a tab. Neovim calls a bar's click function by a global name, with
+-- the number given in the bar item (here the file's buffer) and the mouse
+-- button; the split clicked is where the mouse is. Only the left button acts.
+local function clicked(buf, button)
+  local win = vim.fn.getmousepos().winid
+  if button == "l" and vim.api.nvim_win_is_valid(win) and vim.api.nvim_buf_is_valid(buf) then
+    return win
+  end
+end
+
+-- The tab's name: show that file in its split, and move into the split.
+function _G.IdeBarSelectTab(buf, _, button)
+  local win = clicked(buf, button)
+  if win then
+    vim.api.nvim_set_current_win(win)
+    vim.api.nvim_win_set_buf(win, buf)
+  end
+end
+
+-- The × at the tab's right edge: close it.
+function _G.IdeBarCloseTab(buf, _, button)
+  local win = clicked(buf, button)
+  if win then
+    M.close(win, buf)
+  end
 end
 
 local function centred(text)
@@ -147,7 +178,12 @@ function M.render()
       group = group .. "NC"
     end
     local mark = vim.bo[tab].modified and " ●" or ""
-    table.insert(parts, "%#" .. group .. "#  " .. name(tab) .. mark .. "  ")
+    -- %<n>@<function>@ … %X makes what is between a clickable area, which
+    -- calls the function with n, the file's buffer number: the name switches
+    -- to the tab, the × closes it.
+    local select = "%" .. tab .. "@v:lua.IdeBarSelectTab@  " .. name(tab) .. mark .. "  %X"
+    local close = "%" .. tab .. "@v:lua.IdeBarCloseTab@×%X"
+    table.insert(parts, "%#" .. group .. "#" .. select .. close .. " ")
   end
 
   table.insert(parts, (focused and "%#WinBar#" or "%#WinBarNC#") .. "%=")

@@ -228,6 +228,8 @@ bringing more than was asked for.
   edited.
 - Each editor split has a bar at its top: the mode (focused split only), the
   split's own tabs, and its status. There is no bar along the bottom.
+  Clicking a tab's name switches to it; clicking the × at its right edge
+  closes it, as Space q does.
 - The console panel sits under the editors at 20% of the height, with a
   terminal. Ctrl+` hides and shows it.
 - The `:` and `/` command line and messages appear as popups, through noice.
