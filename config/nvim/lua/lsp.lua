@@ -42,6 +42,12 @@ end
 diagnostic_colours()
 vim.api.nvim_create_autocmd("ColorScheme", { callback = diagnostic_colours })
 
+-- The bubble copies the colours above when it starts, so it is set up only
+-- after them; set up earlier, hints came out in Neovim's default blue.
+require("tiny-inline-diagnostic").setup({
+  preset = "modern",
+})
+
 vim.opt.completeopt = { "menuone", "noselect", "popup", "fuzzy" }
 
 -- Inlay hints (types and parameter names written into the code in grey) for

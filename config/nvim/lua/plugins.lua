@@ -26,6 +26,9 @@ vim.pack.add({
   "https://github.com/nvim-telescope/telescope-fzf-native.nvim",
   -- Marks added, changed and deleted lines in the margin.
   "https://github.com/lewis6991/gitsigns.nvim",
+  -- The Space menu: a popup of every key that can follow, with its name
+  -- (vault/space-menu.md).
+  "https://github.com/folke/which-key.nvim",
 })
 
 -- fzf-native has to be compiled, and vim.pack has no build step: run make
@@ -55,10 +58,19 @@ vim.api.nvim_create_autocmd("FileType", {
 
 require("nvim-tree").setup({
   hijack_netrw = true,
+  -- `nvim <folder>` is handled by the IDE layout (lua/ide/init.lua), which
+  -- opens the tree beside an editor. Left on, nvim-tree would turn the
+  -- folder's window itself into the tree, leaving no editor at all.
+  hijack_directories = { enable = false },
   -- The tree expands to and highlights the file being edited.
   update_focused_file = { enable = true },
   view = { width = 32 },
+  -- Neovim's swap files (.name.swp, .swo, …) are not project files.
+  -- .git is git's own folder, never opened by hand; the search skips it too.
+  filters = { custom = { "\\.sw[a-p]$", "^\\.git$" } },
   renderer = {
+    -- The project's folder name as the tree's title, not its full path.
+    root_folder_label = ":t",
     -- File-type icons would need another plugin; folders keep their arrows.
     icons = { show = { file = false, folder = false } },
   },
@@ -82,6 +94,5 @@ require("noice").setup({
 require("ide.search").setup()
 require("gitsigns").setup()
 
-require("tiny-inline-diagnostic").setup({
-  preset = "modern",
-})
+-- tiny-inline-diagnostic is set up in lua/lsp.lua, after the problem colours:
+-- it copies them when it starts.

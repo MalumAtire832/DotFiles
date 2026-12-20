@@ -29,6 +29,7 @@ local MODES = {
   t = { "TERMINAL", "IdeModeTerminal" },
 }
 local MODE_WIDTH = 10
+local BAR = "%!v:lua.require'ide.bar'.render()"
 
 local function highlights()
   local set = vim.api.nvim_set_hl
@@ -55,11 +56,20 @@ function M.is_editor(win)
     return false
   end
   local buf = vim.api.nvim_win_get_buf(win)
-  return vim.bo[buf].buftype == "" and vim.bo[buf].filetype ~= "NvimTree"
+  -- The tree is checked by name too: when its window first shows, its
+  -- filetype is not set yet.
+  return vim.bo[buf].buftype == ""
+    and vim.bo[buf].filetype ~= "NvimTree"
+    and not vim.api.nvim_buf_get_name(buf):find("NvimTree_")
 end
 
+-- A file worth a tab. The empty, nameless buffer an editor starts with is
+-- not, until something is typed into it.
 local function tabbable(buf)
-  return vim.api.nvim_buf_is_valid(buf) and vim.bo[buf].buftype == "" and vim.bo[buf].buflisted
+  if not (vim.api.nvim_buf_is_valid(buf) and vim.bo[buf].buftype == "" and vim.bo[buf].buflisted) then
+    return false
+  end
+  return vim.api.nvim_buf_get_name(buf) ~= "" or vim.bo[buf].modified
 end
 
 --- This split's tabs, oldest first. A split that has none yet starts with the
@@ -181,8 +191,11 @@ function M.setup()
     callback = function()
       local win = vim.api.nvim_get_current_win()
       if M.is_editor(win) then
-        vim.wo[win].winbar = "%!v:lua.require'ide.bar'.render()"
+        vim.wo[win].winbar = BAR
         M.tabs(win)
+      elseif vim.wo[win].winbar == BAR then
+        -- A window that turned into something else (the tree) drops the bar.
+        vim.wo[win].winbar = ""
       end
     end,
   })

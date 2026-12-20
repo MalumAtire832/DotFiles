@@ -52,6 +52,14 @@ vim.opt.laststatus = 0
 vim.opt.cmdheight = 0
 vim.opt.showmode = false
 vim.opt.ruler = false
+-- Pending keys are shown by the Space menu, not echoed bottom-left.
+vim.opt.showcmd = false
+-- Even with laststatus=0 Neovim draws a status line between windows stacked
+-- one above the other (an editor above the panel). Make that a plain line
+-- instead of a file name sitting at the left of the screen.
+vim.opt.statusline = "%#WinSeparator#%{repeat('─', winwidth(0))}"
+-- No ~ markers after the end of a file, which also lined the tree's edge.
+vim.opt.fillchars:append({ eob = " " })
 
 require("plugins")
 require("ide").setup()

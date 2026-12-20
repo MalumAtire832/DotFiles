@@ -272,10 +272,23 @@ this repository:
 - Inlay hints (types written into the code in grey) are on for Rust and Go,
   off for C#; Space c h toggles them.
 
-The language keys are Neovim's own defaults: `K` documentation, `gd` or
-`Ctrl+]` go to definition, `grr` find usages, `grn` rename, `gra` fix or
-refactor, `gri` implementation, `gO` outline, `]d` and `[d` next and previous
-problem. `:checkhealth vim.lsp` shows which servers are attached.
+### Keys
+
+Space is the command hub: pressing it shows a menu of every key that can
+follow, with its name (which-key). Everything is in there; a few things also
+have a direct key.
+
+```
+Space
+ ├ s  Search…              (also Ctrl+T)
+ ├ e  Tree                 (in the tree, W collapses every folder)
+ ├ p  Panel                (also Ctrl+`)
+ ├ g  Git (lazygit)
+ ├ q  Close tab            (the last tab closes its split, unless it is the only one)
+ ├ w  Window ▸  h Split beside · v Split below · q Close split · = Equal sizes
+ └ c  Code ▸    d Definition · i Implementation · u Usages · r Rename ·
+                R Refactor / fix… · k Documentation · f Format · h Inlay hints
+```
 
 h/j/k/l are not a row on Dvorak, so moving is on the arrow keys, with the
 modifier naming the layer, as on the rest of the desktop:
@@ -286,9 +299,13 @@ modifier naming the layer, as on the rest of the desktop:
 | Ctrl+arrows | the IDE's tiles: tree, editor splits, panel (also from inside the panel's terminal) |
 | Shift+←/→ | the current split's tabs |
 
-Ctrl+Shift+arrows are kitty's, for its own tabs. The other keys are
-provisional until the key scheme is worked out: Space e the tree (W in the
-tree collapses all folders), Space x closes a tab, Space c f formats.
+Ctrl+Shift+arrows are kitty's, for its own tabs. Tab accepts a completion.
+Neovim's own keys (`gd`, `grn`, `K`, `]d` and the rest) keep working
+underneath; the menu makes them unnecessary.
+
+Several of these knowingly depart from Neovim's conventions, to keep habits
+from sway, zellij and the IDEs in daily use. `vault/` has a note on each,
+with the reason.
 
 Back and forward through where you have been are Neovim's own Ctrl+O and
 Ctrl+I for now.
@@ -343,6 +360,22 @@ other sizes without changing Sway.
   sits outside this repository and names a theme installed in `~/.themes`.
   Almost nothing is GTK 2 any more, so it is left alone — but if that theme is
   ever removed, GTK 2 applications drop back to Raleigh.
+- nvim: the remaining design topics are debugging, tests and the panel's
+  Output, Tests and Debug tabs (filling the Space d and Space t groups), then
+  styling: a colour scheme, and file-type icons in the tree (folders, Rust,
+  C#, YAML, …), which the search popup and Space menu could share. Keys for
+  back and forward through where you have been are parked; Neovim's Ctrl+O
+  and Ctrl+I work meanwhile.
+- nvim, Rust (noticed, not required): one mistake can fill a six-line problem
+  bubble. rust-analyzer reports an error itself and the compiler check that
+  runs on save reports it again ("expected u16, found &'static str" plus
+  "mismatched types"), the split bar counts it twice (E2), and the related
+  notes ("↳ expected due to this") are listed too. Possible fix: drop
+  rust-analyzer's own copy of errors the compiler also reports, and leave the
+  related notes out of the bubble.
+- nvim, C#: renaming a class whose file carries its name (`ItemStore` in
+  `ItemStore.cs`) should rename the file too, as Rider does. csharp-ls renames
+  every use across the project but leaves the file name as it was.
 
 ## Uninstalling
 
