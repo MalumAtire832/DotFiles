@@ -31,6 +31,13 @@ vim.keymap.set("n", "<S-Left>", function() bar.cycle(-1) end, { desc = "Previous
 vim.keymap.set("n", "<S-Right>", function() bar.cycle(1) end, { desc = "Next tab" })
 vim.keymap.set("n", "<leader>x", bar.close, { desc = "Close tab" })
 
+-- Ctrl+T: the search popup, Files tab first (Visual Studio's key for it).
+-- This replaces Vim's own Ctrl+T, "back up the tag stack", which Ctrl+O
+-- covers.
+vim.keymap.set("n", "<C-t>", function() require("ide.search").open(1) end, { desc = "Search" })
+
+vim.keymap.set("n", "<leader>g", function() require("ide.lazygit").open() end, { desc = "lazygit" })
+
 vim.keymap.set("n", "<leader>e", function()
   require("nvim-tree.api").tree.toggle({ focus = true })
 end, { desc = "File tree" })

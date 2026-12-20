@@ -19,7 +19,22 @@ vim.pack.add({
   "https://github.com/folke/noice.nvim",
   -- The problem message of the cursor's line, in a small bubble at its end.
   "https://github.com/rachartier/tiny-inline-diagnostic.nvim",
+  -- The search popup (lua/ide/search.lua). plenary is a library Telescope
+  -- is built on; fzf-native is its compiled matcher, which keeps it fast.
+  "https://github.com/nvim-lua/plenary.nvim",
+  "https://github.com/nvim-telescope/telescope.nvim",
+  "https://github.com/nvim-telescope/telescope-fzf-native.nvim",
+  -- Marks added, changed and deleted lines in the margin.
+  "https://github.com/lewis6991/gitsigns.nvim",
 })
+
+-- fzf-native has to be compiled, and vim.pack has no build step: run make
+-- once, whenever the compiled library is missing (first install, or after an
+-- update replaced the folder).
+local fzf_dir = vim.fn.stdpath("data") .. "/site/pack/core/opt/telescope-fzf-native.nvim"
+if vim.fn.filereadable(fzf_dir .. "/build/libfzf.so") == 0 then
+  vim.system({ "make" }, { cwd = fzf_dir }):wait()
+end
 
 -- Parsers are compiled with the tree-sitter CLI the first time and kept;
 -- this is a no-op once they exist.
@@ -63,6 +78,9 @@ require("noice").setup({
   },
   notify = { enabled = false },
 })
+
+require("ide.search").setup()
+require("gitsigns").setup()
 
 require("tiny-inline-diagnostic").setup({
   preset = "modern",

@@ -163,7 +163,9 @@ the user looks, which is the problem this layout exists to solve.
 | File | What it states |
 |------|----------------|
 | `config/nvim/init.lua` | options, netrw off, no bottom bars, and a `PATH` that names the language servers' install folders |
-| `config/nvim/lua/plugins.lua` | the plugins (nvim-lspconfig, nvim-treesitter on `main`, nvim-tree, noice + nui, tiny-inline-diagnostic) and the tree-sitter parsers |
+| `config/nvim/lua/plugins.lua` | the plugins (nvim-lspconfig, nvim-treesitter on `main`, nvim-tree, noice + nui, tiny-inline-diagnostic, Telescope + plenary + fzf-native, gitsigns), the tree-sitter parsers, and the `make` that builds fzf-native, since `vim.pack` has no build step |
+| `config/nvim/lua/ide/search.lua` | the Ctrl+T popup: Files, Text and Symbols as three Telescope pickers that hand the typed text to each other on Tab, which is how it looks like one popup with tabs |
+| `config/nvim/lua/ide/lazygit.lua` | lazygit in a floating terminal, no plugin; files are reread when it closes |
 | `config/nvim/lua/ide/bar.lua` | the bar at the top of each editor split, and the per-split tab lists kept in the window variable `ide_tabs` |
 | `config/nvim/lua/ide/panel.lua` | the console panel; it closes the tree while placing itself, because Neovim can only put a window along the whole bottom, and reopening the tree puts it back at full height |
 | `config/nvim/lua/ide/init.lua` | the start-up layout, only for `nvim` and `nvim <dir>`, never for `nvim <file>` (`git commit`, `kubectl edit`) |
@@ -183,7 +185,7 @@ toolchain: `rust-analyzer` by rustup, `gopls` by `go install`, `csharp-ls` by
 prefix is `~/.local`). A missing server is not an error: the file simply opens
 with highlighting and no checking.
 
-There is no colour scheme, finder, debugger or test runner yet. The previous
+There is no colour scheme, debugger or test runner yet. The previous
 LazyVim configuration, including the Junketsu colour scheme, was moved aside
 as `~/.config/nvim.bak-20261218`, with matching `.bak-20261218` copies of
 `~/.local/share/nvim`, `~/.local/state/nvim` and `~/.cache/nvim`.

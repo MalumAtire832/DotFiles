@@ -231,6 +231,14 @@ bringing more than was asked for.
 - The console panel sits under the editors at 15% of the height, with a
   terminal. Ctrl+` hides and shows it.
 - The `:` and `/` command line and messages appear as popups, through noice.
+- Ctrl+T opens one search popup with three tabs, as Visual Studio's Ctrl+T
+  does: Files (names matched against the whole path), Text (the contents of
+  every file, through ripgrep) and Symbols (types and methods, from the
+  language server). Tab and Shift+Tab switch tabs and keep what was typed.
+  Hidden files are included, `.git/` and whatever `.gitignore` excludes are
+  not.
+- Space g opens lazygit in a large popup; quitting it returns to the code.
+  Changed lines are marked in the margin by gitsigns.
 
 `nvim <file>` (as `git commit` or `kubectl edit` use it) gets a plain
 editor without the tree or panel.
@@ -238,8 +246,8 @@ editor without the tree or panel.
 | File | What it does |
 |------|--------------|
 | `init.lua` | options, and the language servers' folders on `PATH` |
-| `lua/plugins.lua` | nvim-lspconfig (server defaults), nvim-treesitter (highlighting parsers), nvim-tree (the tree), noice and nui (command-line popup), tiny-inline-diagnostic (problem messages) |
-| `lua/ide/` | the layout: `bar.lua` the split bars and per-split tabs, `panel.lua` the console panel, `init.lua` the start-up layout |
+| `lua/plugins.lua` | nvim-lspconfig (server defaults), nvim-treesitter (highlighting parsers), nvim-tree (the tree), noice and nui (command-line popup), tiny-inline-diagnostic (problem messages), Telescope with plenary and fzf-native (search), gitsigns (changed-line marks) |
+| `lua/ide/` | the layout: `bar.lua` the split bars and per-split tabs, `panel.lua` the console panel, `init.lua` the start-up layout, `search.lua` the three-tab search popup, `lazygit.lua` the lazygit popup |
 | `lua/lsp.lua` | the servers; completion; how problems show; inlay hints; format on save; recognising Kubernetes manifests |
 | `lua/keymaps.lua` | the keys below, Tab to accept a completion |
 | `lsp/yamlls.lua`, `lsp/gopls.lua` | per-server settings |
@@ -282,8 +290,13 @@ Ctrl+Shift+arrows are kitty's, for its own tabs. The other keys are
 provisional until the key scheme is worked out: Space e the tree (W in the
 tree collapses all folders), Space x closes a tab, Space c f formats.
 
-Plugins and parsers install themselves on first start. There is no finder,
-colour scheme, debugger or test runner yet.
+Back and forward through where you have been are Neovim's own Ctrl+O and
+Ctrl+I for now.
+
+Plugins and parsers install themselves on first start; Telescope's
+fzf-native matcher is compiled with `make` the first time, which needs `gcc`.
+lazygit is installed separately. There is no colour scheme, debugger or test
+runner yet.
 
 zellij is no longer used for the IDE; `config/zellij` and its layouts remain
 until they are removed.
