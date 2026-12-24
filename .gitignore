@@ -13,6 +13,9 @@
 /config/sway/.claude/
 /config/gtk-3.0/bookmarks
 
+# OpenCode's shared-service credentials, written on first run.
+/config/opencode/service.json
+
 # broot's install marker and a symlink to its own shell-integration script,
 # both in ~/.local/share/broot -- written the first time broot runs directly
 # (as the ide layout's pane command does) rather than through the br()

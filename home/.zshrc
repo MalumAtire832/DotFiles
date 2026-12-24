@@ -171,3 +171,6 @@ bindkey '^[^M' _continue-line
 # Example aliases
 # alias zshconfig="mate ~/.zshrc"
 # alias ohmyzsh="mate ~/.oh-my-zsh"
+
+# opencode
+export PATH=/home/malum/.opencode/bin:$PATH

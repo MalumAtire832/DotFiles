@@ -40,6 +40,7 @@ The bare desktop, and a session with a few of the themed applications open:
 | [mako](https://github.com/emersion/mako) | Notification daemon. Border colours follow sway's window colours — orange normally, red when urgent, grey for low priority. |
 | GTK | No theme is installed. Stock Adwaita is repainted in place from `~/.config/gtk-3.0` and `~/.config/gtk-4.0`, which is the only route that reaches libadwaita applications — those ignore `~/.themes` entirely. Icons are Papirus-Dark. See [GTK](#gtk). |
 | zsh | oh-my-zsh with the `bira` prompt and the docker, dotnet, git, kubectl and opentofu plugins. rbenv is initialised from `.zprofile`. See [The shell](#the-shell). |
+| OpenCode | Kill la Kill theme using the same palette, with a transparent background so kitty's 95% opacity shows through. |
 
 ### Workspace layout
 
@@ -65,6 +66,7 @@ The Kill la Kill palette is defined once per tool in a dedicated palette file:
 | mako | `config/mako/config` |
 | GTK 3 | `config/gtk-3.0/oxocarbon.css` |
 | GTK 4 | `config/gtk-4.0/oxocarbon.css` |
+| OpenCode | `config/opencode/themes/killlakill.json` |
 
 | Role | Hex | | Accent | Hex |
 |------|-----|-|--------|-----|
